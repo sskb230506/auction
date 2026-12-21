@@ -80,10 +80,16 @@ async function startServer() {
   process.on('SIGTERM', shutdown);
 }
 
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
+const currentFile = fileURLToPath(import.meta.url);
+const entryFile = process.argv[1] ? pathToFileURL(process.argv[1]).pathname : '';
 const isDirectRun =
-  process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+  process.argv[1] &&
+  (import.meta.url === pathToFileURL(process.argv[1]).href ||
+    (process.platform === 'win32' &&
+      currentFile.toLowerCase() === process.argv[1].toLowerCase()) ||
+    entryFile.toLowerCase() === fileURLToPath(import.meta.url).replace(/\\/g, '/').toLowerCase());
 
 if (isDirectRun) {
   startServer().catch((err) => {

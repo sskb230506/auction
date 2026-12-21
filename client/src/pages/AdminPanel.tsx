@@ -12,6 +12,7 @@ import {
   Pause,
   Play,
   Plus,
+  QrCode,
   RotateCcw,
   Settings,
   ShieldAlert,
@@ -20,6 +21,7 @@ import {
   Undo2,
   Upload,
   Users,
+  X,
   XCircle,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -56,6 +58,7 @@ export function AdminPanel() {
   const [showResetModal, setShowResetModal] = useState(false);
   const [showDeleteAuditModal, setShowDeleteAuditModal] = useState(false);
   const [deleteAuditInput, setDeleteAuditInput] = useState('');
+  const [showScannerModal, setShowScannerModal] = useState(false);
 
   useEffect(() => {
     if (snapshot?.config) {
@@ -262,15 +265,26 @@ export function AdminPanel() {
           </p>
         </div>
 
-        <button
-          type="button"
-          disabled={!!busyAction}
-          onClick={() => setShowResetModal(true)}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8A96B]/50 bg-[#244536] hover:bg-[#1B372B] px-4 py-2 text-xs font-bold text-[#C8A96B]"
-        >
-          <RotateCcw className="w-4 h-4" />
-          Reset Auction Session
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowScannerModal(true)}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#C8A96B] hover:bg-[#D8BC82] px-4 py-2 text-xs font-bold text-[#142D24] shadow-md"
+          >
+            <QrCode className="w-4 h-4" />
+            Live Scanner QR
+          </button>
+
+          <button
+            type="button"
+            disabled={!!busyAction}
+            onClick={() => setShowResetModal(true)}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8A96B]/50 bg-[#244536] hover:bg-[#1B372B] px-4 py-2 text-xs font-bold text-[#C8A96B]"
+          >
+            <RotateCcw className="w-4 h-4" />
+            Reset Auction Session
+          </button>
+        </div>
       </div>
 
       {notice && (
@@ -302,13 +316,17 @@ export function AdminPanel() {
             <button
               type="button"
               disabled={state.status === 'RUNNING' || state.status === 'COMPLETED' || !!busyAction}
-              onClick={() =>
+              onClick={() => {
+                const wasNotStarted = state.status === 'NOT_STARTED';
                 void runAction(
                   'start',
-                  () => apiRequest('/api/admin/auction/start', { method: 'POST' }),
-                  'Auction started',
-                )
-              }
+                  async () => {
+                    await apiRequest('/api/admin/auction/start', { method: 'POST' });
+                    if (wasNotStarted) setShowScannerModal(true);
+                  },
+                  'Auction started — Live Scanner QR generated!',
+                );
+              }}
               className="rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-[#142D24] disabled:text-[#A5B3A7]/40 py-2.5 px-3 text-xs font-bold text-[#142D24] flex items-center justify-center gap-1.5"
             >
               <Play className="w-4 h-4" />
@@ -392,20 +410,23 @@ export function AdminPanel() {
                   state.status === 'COMPLETED' ||
                   !!busyAction
                 }
-                onClick={() =>
+                onClick={() => {
+                  const wasNotStarted = state.status === 'NOT_STARTED';
                   void runAction(
                     'next',
-                    () =>
-                      apiRequest('/api/admin/auction/next-player', {
+                    async () => {
+                      await apiRequest('/api/admin/auction/next-player', {
                         method: 'POST',
                         body: JSON.stringify({
                           playerId: selectedNextPlayerId || undefined,
                           autoStart: true,
                         }),
-                      }),
+                      });
+                      if (wasNotStarted) setShowScannerModal(true);
+                    },
                     'Loaded next player and opened live bidding',
-                  )
-                }
+                  );
+                }}
                 className="rounded-xl bg-[#C8A96B] hover:bg-[#D8BC82] disabled:bg-[#244536] disabled:text-[#A5B3A7]/40 px-4 py-2.5 text-xs font-bold text-[#142D24] flex items-center justify-center gap-1.5 shrink-0"
               >
                 <SkipForward className="w-4 h-4" />
@@ -1107,6 +1128,45 @@ export function AdminPanel() {
                 className="rounded-xl bg-red-600 hover:bg-red-500 disabled:opacity-40 px-4 py-2 text-xs font-bold text-white"
               >
                 Delete Permanently
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Live Scanner QR Modal (auto-opens when auction starts) */}
+      {showScannerModal && (
+        <div
+          onClick={() => setShowScannerModal(false)}
+          className="fixed inset-0 z-50 bg-[#0C1C16]/85 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-lg space-y-3"
+          >
+            <button
+              type="button"
+              onClick={() => setShowScannerModal(false)}
+              className="absolute -top-3 -right-3 z-10 w-8 h-8 rounded-full bg-[#244536] border border-[#325A48] text-[#F2EFE5] flex items-center justify-center hover:border-[#C8A96B]"
+              aria-label="Close Scanner Modal"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <QrJoinCard />
+
+            <div className="flex justify-end gap-2">
+              <Link
+                to="/"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#C8A96B] hover:bg-[#D8BC82] px-4 py-2 text-xs font-bold text-[#142D24]"
+              >
+                Open Live Circular Arena
+              </Link>
+              <button
+                type="button"
+                onClick={() => setShowScannerModal(false)}
+                className="rounded-xl border border-[#325A48] bg-[#244536] px-4 py-2 text-xs font-semibold text-[#F2EFE5]"
+              >
+                Back to Controls
               </button>
             </div>
           </div>
