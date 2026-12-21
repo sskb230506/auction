@@ -420,3 +420,12 @@ adminRouter.delete('/audit-logs', async (req, res, next) => {
     next(err);
   }
 });
+
+adminRouter.delete('/comments/:id', async (req, res, next) => {
+  try {
+    await auctionEngine.deleteAudienceComment(String(req.params.id));
+    res.json({ success: true });
+  } catch (err) {
+    next(err);
+  }
+});

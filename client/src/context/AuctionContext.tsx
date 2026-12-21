@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useRef, useSt
 import { apiRequest } from '../lib/api';
 import { getSocket } from '../lib/socket';
 import { soundEngine } from '../lib/sound';
-import type { FullAuctionSnapshot, Player, Team } from '../types';
+import type { AudienceComment, FullAuctionSnapshot, Player, Team } from '../types';
 
 export interface SettlementAnnouncement {
   id: string;
@@ -227,6 +227,27 @@ export function AuctionProvider({ children }: { children: React.ReactNode }) {
       });
     };
 
+    const onCommentAdded = (payload: { comment: AudienceComment }) => {
+      setSnapshot((prev) => {
+        if (!prev) return prev;
+        if (prev.comments.some((c) => c.id === payload.comment.id)) return prev;
+        return {
+          ...prev,
+          comments: [...prev.comments, payload.comment].slice(-50),
+        };
+      });
+    };
+
+    const onCommentDeleted = (payload: { commentId: string }) => {
+      setSnapshot((prev) => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          comments: prev.comments.filter((c) => c.id !== payload.commentId),
+        };
+      });
+    };
+
     socket.on('connect', onConnect);
     socket.on('disconnect', onDisconnect);
     socket.on('auction:state', onAuctionState);
@@ -235,6 +256,8 @@ export function AuctionProvider({ children }: { children: React.ReactNode }) {
     socket.on('player:current', onPlayerCurrent);
     socket.on('player:sold', onPlayerSold);
     socket.on('player:unsold', onPlayerUnsold);
+    socket.on('comment:added', onCommentAdded);
+    socket.on('comment:deleted', onCommentDeleted);
 
     if (socket.connected) {
       setConnected(true);
@@ -249,6 +272,8 @@ export function AuctionProvider({ children }: { children: React.ReactNode }) {
       socket.off('player:current', onPlayerCurrent);
       socket.off('player:sold', onPlayerSold);
       socket.off('player:unsold', onPlayerUnsold);
+      socket.off('comment:added', onCommentAdded);
+      socket.off('comment:deleted', onCommentDeleted);
     };
   }, [refreshState, syncTimerFromState]);
 

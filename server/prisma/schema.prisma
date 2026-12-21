@@ -160,3 +160,14 @@ model AuctionSessionAudit {
 
   @@index([createdAt])
 }
+
+model AudienceComment {
+  id         String   @id @default(cuid()) @map("_id")
+  authorName String
+  message    String
+  roleLabel  String   @default("AUDIENCE")
+  teamTag    String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+}

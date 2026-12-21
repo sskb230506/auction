@@ -131,7 +131,7 @@ class AuctionEngine {
   public async getFullState() {
     await this.ensureDefaults();
 
-    const [config, state, teams, players, history, sessionAudits] = await Promise.all([
+    const [config, state, teams, players, history, sessionAudits, comments] = await Promise.all([
       prisma.auctionConfig.findUniqueOrThrow({ where: { id: 'singleton' } }),
       prisma.auctionState.findUniqueOrThrow({
         where: { id: 'singleton' },
@@ -167,6 +167,10 @@ class AuctionEngine {
       prisma.auctionSessionAudit.findMany({
         orderBy: { sessionNumber: 'desc' },
         take: 25,
+      }),
+      prisma.audienceComment.findMany({
+        orderBy: { createdAt: 'desc' },
+        take: 50,
       }),
     ]);
 
@@ -204,6 +208,7 @@ class AuctionEngine {
       currentBids,
       history,
       sessionAudits,
+      comments: comments.reverse(),
       recentActivity: this.recentActivity,
     };
   }
@@ -1266,6 +1271,29 @@ class AuctionEngine {
       await this.broadcastFullState();
       return deleted.count;
     });
+  }
+
+  public async addAudienceComment(input: {
+    authorName: string;
+    message: string;
+    roleLabel?: string;
+    teamTag?: string | null;
+  }) {
+    const comment = await prisma.audienceComment.create({
+      data: {
+        authorName: input.authorName,
+        message: input.message,
+        roleLabel: input.roleLabel || 'AUDIENCE',
+        teamTag: input.teamTag || null,
+      },
+    });
+    this.io?.emit('comment:added', { comment });
+    return comment;
+  }
+
+  public async deleteAudienceComment(commentId: string): Promise<void> {
+    await prisma.audienceComment.deleteMany({ where: { id: commentId } });
+    this.io?.emit('comment:deleted', { commentId });
   }
 }
 

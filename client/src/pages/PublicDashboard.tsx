@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useAuction } from '../context/AuctionContext';
 import { ActivityFeed } from '../components/ActivityFeed';
+import { AudienceComments } from '../components/AudienceComments';
 import { AuctionCircleArena } from '../components/AuctionCircleArena';
 import { formatRoleLabel, getRoleBadgeClasses } from '../components/PlayerAvatar';
 import { QrJoinCard } from '../components/QrJoinCard';
@@ -52,7 +53,8 @@ export function PublicDashboard() {
     );
   }
 
-  const { state, config, teams, players, currentBids, recentActivity } = snapshot;
+  const { state, config, teams, players, currentBids, recentActivity, comments } = snapshot;
+  const latestComment = comments[comments.length - 1];
   const soldPlayers = players.filter((p) => p.status === 'SOLD');
   const unsoldPlayers = players.filter((p) => p.status === 'UNSOLD');
   const availablePlayers = players.filter((p) => p.status === 'AVAILABLE');
@@ -143,8 +145,19 @@ export function PublicDashboard() {
           />
         </div>
 
-        <div className="text-center text-xs text-[#A5B3A7] border-t border-[#325A48] pt-3">
-          Live synchronized scoreboard · Press Esc or click Exit TV Mode to return
+        <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#A5B3A7] border-t border-[#325A48] pt-3">
+          <span>
+            {latestComment ? (
+              <>
+                <strong className="text-[#C8A96B]">Fan Comment:</strong>{' '}
+                <strong className="text-[#F2EFE5]">{latestComment.authorName}:</strong>{' '}
+                &ldquo;{latestComment.message}&rdquo;
+              </>
+            ) : (
+              'Live synchronized scoreboard · Scan QR to watch and comment'
+            )}
+          </span>
+          <span>Press Esc or click Exit TV Mode to return</span>
         </div>
       </div>
     );
@@ -260,13 +273,13 @@ export function PublicDashboard() {
         </div>
       )}
 
-      {/* BOTTOM SECTION: Recent Activity + Player Pool */}
+      {/* BOTTOM SECTION: Activity Feed | Player Pool | Side Audience Comments */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-3 order-2 lg:order-1">
           <ActivityFeed items={recentActivity} />
         </div>
 
-        <section className="lg:col-span-8 rounded-2xl border border-[#325A48] bg-[#244536] p-4 sm:p-5 shadow-lg">
+        <section className="lg:col-span-5 order-3 lg:order-2 rounded-2xl border border-[#325A48] bg-[#244536] p-4 sm:p-5 shadow-lg">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h2 className="flex items-center gap-2 font-display text-lg sm:text-xl font-bold text-[#F2EFE5] uppercase tracking-wide">
               <Users className="w-5 h-5 text-[#C8A96B]" />
@@ -349,6 +362,10 @@ export function PublicDashboard() {
             ))}
           </div>
         </section>
+
+        <div className="lg:col-span-4 order-1 lg:order-3">
+          <AudienceComments comments={comments} teams={teams} />
+        </div>
       </div>
 
       {/* QR Scanner Modal on Public Arena */}

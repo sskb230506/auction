@@ -133,6 +133,15 @@ export interface AuctionSessionAudit {
   createdAt: string;
 }
 
+export interface AudienceComment {
+  id: string;
+  authorName: string;
+  message: string;
+  roleLabel: string;
+  teamTag: string | null;
+  createdAt: string;
+}
+
 export interface FullAuctionSnapshot {
   config: AuctionConfig;
   state: AuctionState;
@@ -141,6 +150,7 @@ export interface FullAuctionSnapshot {
   currentBids: BidRecord[];
   history: AuctionHistoryItem[];
   sessionAudits: AuctionSessionAudit[];
+  comments: AudienceComment[];
   recentActivity: ActivityItem[];
 }
 
