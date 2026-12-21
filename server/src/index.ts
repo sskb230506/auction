@@ -1,7 +1,7 @@
 import http from 'node:http';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import cors from 'cors';
-import { config } from './config.js';
+import { config, isOriginAllowed } from './config.js';
 import { prisma } from './db.js';
 import { authRouter } from './routes/auth.js';
 import { publicRouter } from './routes/public.js';
@@ -14,7 +14,13 @@ export function createApp() {
   const app = express();
   app.use(
     cors({
-      origin: config.allowedOrigins,
+      origin: (origin, callback) => {
+        if (isOriginAllowed(origin)) {
+          callback(null, true);
+        } else {
+          callback(new Error(`Origin ${origin} not allowed by CORS`));
+        }
+      },
       credentials: true,
     }),
   );

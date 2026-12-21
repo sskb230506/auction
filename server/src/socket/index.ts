@@ -1,7 +1,7 @@
 import type { Server as HttpServer } from 'node:http';
 import { Server as SocketIOServer } from 'socket.io';
 import { UserRole } from '@prisma/client';
-import { config } from '../config.js';
+import { isOriginAllowed } from '../config.js';
 import { verifyToken } from '../middleware/auth.js';
 import { auctionEngine } from '../services/auctionEngine.js';
 import type { AuthPayload } from '../types.js';
@@ -9,7 +9,13 @@ import type { AuthPayload } from '../types.js';
 export function setupSocketServer(httpServer: HttpServer): SocketIOServer {
   const io = new SocketIOServer(httpServer, {
     cors: {
-      origin: config.allowedOrigins,
+      origin: (origin, callback) => {
+        if (isOriginAllowed(origin)) {
+          callback(null, true);
+        } else {
+          callback(new Error(`Origin ${origin} not allowed by CORS`));
+        }
+      },
       credentials: true,
     },
   });

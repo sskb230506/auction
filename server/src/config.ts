@@ -11,14 +11,27 @@ const rawOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173')
   .map((o) => o.trim().replace(/\/$/, ''))
   .filter(Boolean);
 
+const exactAllowedOrigins = new Set([
+  ...rawOrigins,
+  'http://localhost:5173',
+  'http://localhost:3000',
+]);
+
+export function isOriginAllowed(origin: string | undefined): boolean {
+  if (!origin) return true;
+  if (rawOrigins.includes('*')) return true;
+  const normalized = origin.trim().replace(/\/$/, '');
+  if (exactAllowedOrigins.has(normalized)) return true;
+  // Allow Vercel production and preview deployments
+  if (/^https:\/\/[a-zA-Z0-9-]+\.vercel\.app$/.test(normalized)) return true;
+  return false;
+}
+
 export const config = {
   port: Number(process.env.PORT || 4000),
   nodeEnv: process.env.NODE_ENV || 'development',
   jwtSecret: process.env.JWT_SECRET || 'cricket-auction-dev-secret-change-me',
   clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
-  allowedOrigins: rawOrigins.includes('*')
-    ? '*'
-    : Array.from(new Set([...rawOrigins, 'http://localhost:5173', 'http://localhost:3000'])),
   databaseUrl:
     process.env.DATABASE_URL ||
     'mongodb://127.0.0.1:27017/cricket_auction?replicaSet=rs0',
