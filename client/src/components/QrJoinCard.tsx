@@ -15,8 +15,8 @@ export function QrJoinCard({ compact = false }: { compact?: boolean }) {
       width: 512,
       margin: 2,
       color: {
-        dark: '#070B14',
-        light: '#FFFFFF',
+        dark: '#142D24',
+        light: '#F2EFE5',
       },
     })
       .then((url) => {
@@ -60,21 +60,21 @@ export function QrJoinCard({ compact = false }: { compact?: boolean }) {
   };
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-[#0F1629]/95 p-5 space-y-4">
+    <div className="rounded-2xl border border-[#325A48] bg-[#244536] p-5 space-y-4 shadow-lg">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <QrCode className="w-5 h-5 text-amber-400" />
-          <h3 className="font-display text-lg font-bold text-white uppercase tracking-wide">
+          <QrCode className="w-5 h-5 text-[#C8A96B]" />
+          <h3 className="font-display text-lg font-bold text-[#F2EFE5] uppercase tracking-wide">
             Join Public Arena (QR Code)
           </h3>
         </div>
-        <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+        <span className="rounded-full bg-emerald-500/15 border border-emerald-400/35 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
           No Login Needed
         </span>
       </div>
 
       <div className={`flex flex-col ${compact ? '' : 'sm:flex-row'} items-center gap-4`}>
-        <div className="bg-white p-2.5 rounded-2xl shadow-lg shrink-0">
+        <div className="bg-[#F2EFE5] p-2.5 rounded-2xl shadow-lg shrink-0">
           {qrDataUrl ? (
             <img
               src={qrDataUrl}
@@ -82,24 +82,24 @@ export function QrJoinCard({ compact = false }: { compact?: boolean }) {
               className="w-36 h-36 sm:w-40 sm:h-40 object-contain"
             />
           ) : (
-            <div className="w-36 h-36 sm:w-40 sm:h-40 bg-slate-200 animate-pulse rounded-xl" />
+            <div className="w-36 h-36 sm:w-40 sm:h-40 bg-[#A5B3A7]/30 animate-pulse rounded-xl" />
           )}
         </div>
 
         <div className="flex-1 w-full space-y-3 min-w-0">
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#A5B3A7] mb-1">
               Public Dashboard URL
             </label>
             <input
               type="url"
               value={publicUrl}
               onChange={(e) => setPublicUrl(e.target.value)}
-              className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-mono text-slate-200 focus:border-amber-400 focus:outline-none"
+              className="w-full rounded-xl border border-[#325A48] bg-[#142D24] px-3 py-2 text-xs font-mono text-[#F2EFE5] focus:border-[#C8A96B] focus:outline-none"
             />
           </div>
 
-          <p className="text-xs text-slate-400 leading-relaxed">
+          <p className="text-xs text-[#A5B3A7] leading-relaxed">
             Participants can scan this QR code on any phone to view live bids, countdowns, and team
             squads instantly without signing in.
           </p>
@@ -108,7 +108,7 @@ export function QrJoinCard({ compact = false }: { compact?: boolean }) {
             <button
               type="button"
               onClick={() => void handleShare()}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 px-3.5 py-2 text-xs font-bold text-slate-950 transition-colors min-h-[40px]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#C8A96B] hover:bg-[#D8BC82] px-3.5 py-2 text-xs font-bold text-[#142D24] transition-colors min-h-[40px]"
             >
               {copied ? <Check className="w-3.5 h-3.5" /> : <Share2 className="w-3.5 h-3.5" />}
               {copied ? 'Link Copied!' : 'Share Dashboard'}
@@ -118,9 +118,9 @@ export function QrJoinCard({ compact = false }: { compact?: boolean }) {
               type="button"
               onClick={handleDownloadPng}
               disabled={!qrDataUrl}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3.5 py-2 text-xs font-semibold text-white transition-colors min-h-[40px]"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#325A48] bg-[#142D24] hover:bg-[#1B372B] px-3.5 py-2 text-xs font-semibold text-[#F2EFE5] transition-colors min-h-[40px]"
             >
-              <Download className="w-3.5 h-3.5 text-sky-400" />
+              <Download className="w-3.5 h-3.5 text-[#C8A96B]" />
               Download QR PNG
             </button>
 
@@ -131,7 +131,7 @@ export function QrJoinCard({ compact = false }: { compact?: boolean }) {
                 setCopied(true);
                 window.setTimeout(() => setCopied(false), 2000);
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/70 hover:bg-slate-800 px-3 py-2 text-xs text-slate-300 min-h-[40px]"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#325A48] bg-[#1B372B] hover:bg-[#142D24] px-3 py-2 text-xs text-[#A5B3A7] min-h-[40px]"
             >
               <Copy className="w-3.5 h-3.5" />
               Copy URL

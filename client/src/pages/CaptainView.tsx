@@ -52,7 +52,7 @@ export function CaptainView() {
   if (authLoading || loading || !snapshot) {
     return (
       <div className="min-h-[70vh] flex items-center justify-center">
-        <div className="w-10 h-10 border-4 border-amber-400 border-t-transparent rounded-full animate-spin" />
+        <div className="w-10 h-10 border-4 border-[#C8A96B] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -60,15 +60,15 @@ export function CaptainView() {
   if (!user) {
     return (
       <div className="min-h-[70vh] flex items-center justify-center px-4">
-        <div className="max-w-md w-full rounded-3xl border border-slate-800 bg-[#0F1629] p-8 text-center">
-          <Lock className="w-10 h-10 text-amber-400 mx-auto mb-3" />
-          <h2 className="font-display text-2xl font-bold text-white">Captain Login Required</h2>
-          <p className="text-sm text-slate-400 mt-2">
+        <div className="max-w-md w-full rounded-3xl border border-[#325A48] bg-[#244536] p-8 text-center shadow-xl">
+          <Lock className="w-10 h-10 text-[#C8A96B] mx-auto mb-3" />
+          <h2 className="font-display text-2xl font-bold text-[#F2EFE5]">Captain Login Required</h2>
+          <p className="text-sm text-[#A5B3A7] mt-2">
             Sign in with your assigned team captain credentials to place live bids.
           </p>
           <Link
             to="/login"
-            className="mt-5 inline-flex items-center justify-center rounded-xl bg-amber-500 hover:bg-amber-400 px-5 py-2.5 text-sm font-bold text-slate-950"
+            className="mt-5 inline-flex items-center justify-center rounded-xl bg-[#C8A96B] hover:bg-[#D8BC82] px-5 py-2.5 text-sm font-bold text-[#142D24]"
           >
             Go to Login
           </Link>
@@ -80,15 +80,15 @@ export function CaptainView() {
   if (user.role !== 'CAPTAIN' || !user.teamId) {
     return (
       <div className="min-h-[70vh] flex items-center justify-center px-4">
-        <div className="max-w-md w-full rounded-3xl border border-slate-800 bg-[#0F1629] p-8 text-center">
-          <ShieldAlert className="w-10 h-10 text-amber-400 mx-auto mb-3" />
-          <h2 className="font-display text-2xl font-bold text-white">Captain Access Only</h2>
-          <p className="text-sm text-slate-400 mt-2">
+        <div className="max-w-md w-full rounded-3xl border border-[#325A48] bg-[#244536] p-8 text-center shadow-xl">
+          <ShieldAlert className="w-10 h-10 text-[#C8A96B] mx-auto mb-3" />
+          <h2 className="font-display text-2xl font-bold text-[#F2EFE5]">Captain Access Only</h2>
+          <p className="text-sm text-[#A5B3A7] mt-2">
             You are signed in as {user.role}. Only team captains can access the bidding console.
           </p>
           <Link
             to={user.role === 'ADMIN' ? '/admin' : '/'}
-            className="mt-5 inline-flex items-center justify-center rounded-xl bg-slate-800 hover:bg-slate-700 px-5 py-2.5 text-sm font-semibold text-white"
+            className="mt-5 inline-flex items-center justify-center rounded-xl bg-[#142D24] hover:bg-[#1B372B] border border-[#325A48] px-5 py-2.5 text-sm font-semibold text-[#F2EFE5]"
           >
             {user.role === 'ADMIN' ? 'Open Auctioneer Panel' : 'Back to Public Arena'}
           </Link>
@@ -103,7 +103,7 @@ export function CaptainView() {
 
   if (!myTeam) {
     return (
-      <div className="p-8 text-center text-red-400">
+      <div className="p-8 text-center text-red-300">
         Assigned team could not be loaded. Please contact the Auctioneer.
       </div>
     );
@@ -165,29 +165,28 @@ export function CaptainView() {
       <SoldUnsoldOverlay announcement={announcement} onDismiss={dismissAnnouncement} />
 
       {/* =================================================================== */}
-      {/* MOBILE-FIRST CAPTAIN EXPERIENCE (320px–1023px, primary < 768px)     */}
+      {/* MOBILE-FIRST CAPTAIN EXPERIENCE (320px–1023px)                      */}
       {/* =================================================================== */}
       <div className="lg:hidden space-y-4">
-        {/* Prominent Top Purse & Opponent Comparison Strip */}
-        <div className="rounded-2xl border border-slate-800 bg-[#0F1629]/95 p-3.5 shadow-lg">
+        <div className="rounded-2xl border border-[#325A48] bg-[#244536] p-3.5 shadow-lg">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#A5B3A7]">
                 Your Remaining Purse
               </p>
               <p className="font-mono text-2xl sm:text-3xl font-bold text-emerald-400 leading-tight">
                 {myTeam.remainingPurse}{' '}
-                <span className="text-xs font-sans text-slate-400">pts</span>
+                <span className="text-xs font-sans text-[#A5B3A7]">pts</span>
               </p>
-              <p className="text-[11px] text-slate-400 mt-0.5">
+              <p className="text-[11px] text-[#A5B3A7] mt-0.5">
                 {myTeam.shortName} · Squad {myTeam.squadCount}/{config.maxSquadSize} · Spent{' '}
                 {myTeam.totalSpent}
               </p>
             </div>
 
             {opponentTeam && (
-              <div className="text-right rounded-xl bg-slate-900/90 border border-slate-800 px-3 py-2">
-                <p className="text-[10px] uppercase tracking-wider text-slate-400">
+              <div className="text-right rounded-xl bg-[#142D24] border border-[#325A48] px-3 py-2">
+                <p className="text-[10px] uppercase tracking-wider text-[#A5B3A7]">
                   Opponent ({opponentTeam.shortName})
                 </p>
                 <p
@@ -196,7 +195,7 @@ export function CaptainView() {
                 >
                   {opponentTeam.remainingPurse} pts
                 </p>
-                <p className="text-[10px] text-slate-400">
+                <p className="text-[10px] text-[#A5B3A7]">
                   Squad {opponentTeam.squadCount}/{config.maxSquadSize}
                 </p>
               </div>
@@ -204,20 +203,20 @@ export function CaptainView() {
           </div>
         </div>
 
-        {/* TAB: AUCTION (One-Handed Live Bidding) */}
+        {/* TAB: AUCTION */}
         {mobileTab === 'auction' && (
           <div className="space-y-4">
             {currentPlayer ? (
-              <div className="rounded-3xl border border-slate-700/80 bg-gradient-to-b from-[#16213E] to-[#0B1120] p-4 shadow-xl space-y-4">
+              <div className="rounded-3xl border border-[#325A48] bg-[#244536] p-4 shadow-xl space-y-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1 text-slate-300">
+                  <span className="font-mono text-xs rounded-lg bg-[#142D24] border border-[#325A48] px-2.5 py-1 text-[#F2EFE5]">
                     {currentPlayer.playerCode}
                   </span>
                   <span
                     className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold uppercase ${
                       isLive
                         ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
-                        : 'bg-slate-800 text-slate-300'
+                        : 'bg-[#142D24] text-[#A5B3A7] border border-[#325A48]'
                     }`}
                   >
                     {isLive && <Flame className="w-3.5 h-3.5 animate-pulse" />}
@@ -225,7 +224,6 @@ export function CaptainView() {
                   </span>
                 </div>
 
-                {/* Player Profile Row */}
                 <div className="flex items-center gap-3.5">
                   <PlayerAvatar
                     fullName={currentPlayer.fullName}
@@ -241,30 +239,32 @@ export function CaptainView() {
                     >
                       {formatRoleLabel(currentPlayer.role)}
                     </span>
-                    <h2 className="font-display text-2xl font-bold text-white leading-tight mt-1 truncate">
+                    <h2 className="font-display text-2xl font-bold text-[#F2EFE5] leading-tight mt-1 truncate">
                       {currentPlayer.fullName}
                     </h2>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      Base: <strong className="font-mono text-amber-300">{currentPlayer.basePrice} pts</strong>
+                    <p className="text-xs text-[#A5B3A7] mt-0.5">
+                      Base:{' '}
+                      <strong className="font-mono text-[#C8A96B]">
+                        {currentPlayer.basePrice} pts
+                      </strong>
                     </p>
                   </div>
                 </div>
 
-                {/* Bid + Prominent Countdown */}
-                <div className="flex items-center justify-between gap-3 rounded-2xl bg-slate-950/85 border border-slate-800 p-3.5">
+                <div className="flex items-center justify-between gap-3 rounded-2xl bg-[#142D24] border border-[#325A48] p-3.5">
                   <div className="min-w-0">
-                    <p className="text-[10px] uppercase tracking-wider text-slate-400">
+                    <p className="text-[10px] uppercase tracking-wider text-[#A5B3A7]">
                       {state.currentBid > 0 ? 'Current Highest Bid' : 'Opening Bid'}
                     </p>
-                    <p className="font-mono text-3xl font-bold text-amber-400">
+                    <p className="font-mono text-3xl font-bold text-[#C8A96B]">
                       {state.currentBid > 0 ? state.currentBid : currentPlayer.basePrice}{' '}
-                      <span className="text-xs font-sans text-amber-500">pts</span>
+                      <span className="text-xs font-sans text-[#C8A96B]/80">pts</span>
                     </p>
-                    <p className="text-xs mt-1 truncate">
+                    <p className="text-xs mt-1 truncate text-[#A5B3A7]">
                       Leading:{' '}
                       <strong
                         style={{
-                          color: state.highestBidderTeam?.primaryColor ?? '#94A3B8',
+                          color: state.highestBidderTeam?.primaryColor ?? '#A5B3A7',
                         }}
                       >
                         {state.highestBidderTeam?.name ?? 'No bids yet'}
@@ -280,29 +280,28 @@ export function CaptainView() {
                   />
                 </div>
 
-                {/* Highest Bidder Status Banner */}
                 <div
                   className={`rounded-xl border px-3.5 py-2.5 text-xs font-semibold flex items-center gap-2 ${
                     isHighestBidder
-                      ? 'border-emerald-400/60 bg-emerald-500/15 text-emerald-300'
+                      ? 'border-emerald-400/60 bg-emerald-500/15 text-emerald-200'
                       : opponentIsHighest
-                        ? 'border-amber-400/60 bg-amber-500/10 text-amber-200'
-                        : 'border-slate-800 bg-slate-900 text-slate-300'
+                        ? 'border-[#C8A96B]/60 bg-[#C8A96B]/15 text-[#F2EFE5]'
+                        : 'border-[#325A48] bg-[#142D24] text-[#F2EFE5]'
                   }`}
                 >
                   {isHighestBidder ? (
                     <>
-                      <CheckCircle2 className="w-4 h-4 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
                       <span>YOU ARE THE HIGHEST BIDDER</span>
                     </>
                   ) : opponentIsHighest && opponentTeam ? (
                     <>
-                      <Gavel className="w-4 h-4 shrink-0 text-amber-400" />
+                      <Gavel className="w-4 h-4 shrink-0 text-[#C8A96B]" />
                       <span>{opponentTeam.name} leads — Tap BID to outbid!</span>
                     </>
                   ) : (
                     <>
-                      <Gavel className="w-4 h-4 shrink-0 text-amber-400" />
+                      <Gavel className="w-4 h-4 shrink-0 text-[#C8A96B]" />
                       <span>Next Bid: {minNextBid} pts</span>
                     </>
                   )}
@@ -312,8 +311,8 @@ export function CaptainView() {
                   <div
                     className={`rounded-xl border px-3 py-2 text-xs font-medium ${
                       feedback.type === 'success'
-                        ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
-                        : 'border-red-500/40 bg-red-500/10 text-red-300'
+                        ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-200'
+                        : 'border-red-400/50 bg-red-950/50 text-red-200'
                     }`}
                   >
                     {feedback.text}
@@ -321,18 +320,17 @@ export function CaptainView() {
                 )}
 
                 {disabledReason && (
-                  <div className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/90 px-3 py-2 text-xs text-amber-300">
+                  <div className="flex items-center gap-2 rounded-xl border border-[#325A48] bg-[#142D24] px-3 py-2 text-xs text-[#C8A96B]">
                     <AlertTriangle className="w-4 h-4 shrink-0" />
                     <span>{disabledReason}</span>
                   </div>
                 )}
 
-                {/* Large One-Handed Primary BID CTA */}
                 <button
                   type="button"
                   disabled={!!disabledReason || bidding}
                   onClick={() => void placeBid(minNextBid)}
-                  className="w-full min-h-[58px] rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 active:scale-[0.99] disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed py-4 px-5 font-display text-2xl font-bold text-slate-950 shadow-lg shadow-amber-500/20 transition-all flex items-center justify-center gap-2.5"
+                  className="w-full min-h-[58px] rounded-2xl bg-[#C8A96B] hover:bg-[#D8BC82] active:scale-[0.99] disabled:bg-[#1B372B] disabled:text-[#A5B3A7]/50 disabled:cursor-not-allowed py-4 px-5 font-display text-2xl font-bold text-[#142D24] shadow-lg transition-all flex items-center justify-center gap-2.5"
                 >
                   <Gavel className="w-6 h-6" />
                   {bidding ? 'PLACING BID...' : `BID ${minNextBid} PTS`}
@@ -348,7 +346,7 @@ export function CaptainView() {
                         type="button"
                         disabled={!!disabledReason || !canAfford || bidding}
                         onClick={() => void placeBid(jumpAmount)}
-                        className="min-h-[48px] rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 disabled:border-slate-800 disabled:bg-slate-900 disabled:text-slate-600 py-2 px-3 text-xs font-bold text-white"
+                        className="min-h-[48px] rounded-xl border border-[#C8A96B]/45 bg-[#142D24] hover:bg-[#1B372B] disabled:border-[#325A48] disabled:text-[#A5B3A7]/40 py-2 px-3 text-xs font-bold text-[#F2EFE5]"
                       >
                         Jump +{config.bidIncrement * mult} ({jumpAmount} pts)
                       </button>
@@ -357,12 +355,12 @@ export function CaptainView() {
                 </div>
               </div>
             ) : (
-              <div className="rounded-3xl border border-slate-800 bg-[#0F1629] p-8 text-center">
-                <Gavel className="w-10 h-10 text-amber-400 mx-auto mb-3" />
-                <h2 className="font-display text-2xl font-bold text-white">
+              <div className="rounded-3xl border border-[#325A48] bg-[#244536] p-8 text-center shadow-lg">
+                <Gavel className="w-10 h-10 text-[#C8A96B] mx-auto mb-3" />
+                <h2 className="font-display text-2xl font-bold text-[#F2EFE5]">
                   {state.status === 'COMPLETED' ? 'Auction Completed' : 'Waiting For Next Player'}
                 </h2>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-[#A5B3A7] mt-1">
                   Your bid controls will activate as soon as the auctioneer opens bidding.
                 </p>
               </div>
@@ -372,41 +370,41 @@ export function CaptainView() {
           </div>
         )}
 
-        {/* TAB: MY TEAM (Purchased Players in Vertically Stacked Cards) */}
+        {/* TAB: MY TEAM */}
         {mobileTab === 'team' && (
           <div className="space-y-4">
-            <div className="rounded-2xl border border-slate-800 bg-[#0F1629] p-4 grid grid-cols-3 gap-2 text-center">
+            <div className="rounded-2xl border border-[#325A48] bg-[#244536] p-4 grid grid-cols-3 gap-2 text-center shadow-md">
               <div>
-                <p className="text-[10px] uppercase text-slate-400">Remaining</p>
+                <p className="text-[10px] uppercase text-[#A5B3A7]">Remaining</p>
                 <p className="font-mono text-lg font-bold text-emerald-400">
                   {myTeam.remainingPurse}
                 </p>
               </div>
               <div>
-                <p className="text-[10px] uppercase text-slate-400">Total Spent</p>
-                <p className="font-mono text-lg font-bold text-white">{myTeam.totalSpent}</p>
+                <p className="text-[10px] uppercase text-[#A5B3A7]">Total Spent</p>
+                <p className="font-mono text-lg font-bold text-[#F2EFE5]">{myTeam.totalSpent}</p>
               </div>
               <div>
-                <p className="text-[10px] uppercase text-slate-400">Squad</p>
-                <p className="font-mono text-lg font-bold text-amber-400">
+                <p className="text-[10px] uppercase text-[#A5B3A7]">Squad</p>
+                <p className="font-mono text-lg font-bold text-[#C8A96B]">
                   {myTeam.squadCount}/{config.maxSquadSize}
                 </p>
               </div>
             </div>
 
             <div className="space-y-2.5">
-              <h3 className="font-display text-lg font-bold text-white uppercase tracking-wide">
+              <h3 className="font-display text-lg font-bold text-[#F2EFE5] uppercase tracking-wide">
                 Purchased Players ({myTeam.players.length})
               </h3>
               {myTeam.players.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-slate-800 p-8 text-center text-sm text-slate-500">
+                <div className="rounded-2xl border border-dashed border-[#325A48] p-8 text-center text-sm text-[#A5B3A7]">
                   You have not purchased any players yet.
                 </div>
               ) : (
                 myTeam.players.map((p) => (
                   <div
                     key={p.id}
-                    className="rounded-2xl border border-slate-800 bg-[#0F1629] p-3.5 flex items-center justify-between gap-3"
+                    className="rounded-2xl border border-[#325A48] bg-[#244536] p-3.5 flex items-center justify-between gap-3"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <PlayerAvatar
@@ -416,7 +414,7 @@ export function CaptainView() {
                         size="md"
                       />
                       <div className="min-w-0">
-                        <p className="font-semibold text-white truncate">{p.fullName}</p>
+                        <p className="font-semibold text-[#F2EFE5] truncate">{p.fullName}</p>
                         <div className="flex items-center gap-2 mt-0.5">
                           <span
                             className={`rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${getRoleBadgeClasses(
@@ -425,13 +423,13 @@ export function CaptainView() {
                           >
                             {formatRoleLabel(p.role)}
                           </span>
-                          <span className="font-mono text-[10px] text-slate-500">
+                          <span className="font-mono text-[10px] text-[#A5B3A7]">
                             {p.playerCode}
                           </span>
                         </div>
                       </div>
                     </div>
-                    <span className="font-mono text-base font-bold text-amber-400 shrink-0">
+                    <span className="font-mono text-base font-bold text-[#C8A96B] shrink-0">
                       {p.soldPrice ?? 0} pts
                     </span>
                   </div>
@@ -443,7 +441,7 @@ export function CaptainView() {
 
         {/* TAB: PROFILE */}
         {mobileTab === 'profile' && (
-          <div className="rounded-3xl border border-slate-800 bg-[#0F1629] p-5 space-y-5">
+          <div className="rounded-3xl border border-[#325A48] bg-[#244536] p-5 space-y-5 shadow-lg">
             <div className="flex items-center gap-3.5">
               <div
                 className="w-14 h-14 rounded-2xl flex items-center justify-center font-display text-xl font-bold text-white"
@@ -454,19 +452,19 @@ export function CaptainView() {
                 {myTeam.shortName}
               </div>
               <div>
-                <h2 className="font-display text-2xl font-bold text-white">{myTeam.name}</h2>
-                <p className="text-xs text-slate-400 flex items-center gap-1">
-                  <Crown className="w-3.5 h-3.5 text-amber-400" />
+                <h2 className="font-display text-2xl font-bold text-[#F2EFE5]">{myTeam.name}</h2>
+                <p className="text-xs text-[#A5B3A7] flex items-center gap-1">
+                  <Crown className="w-3.5 h-3.5 text-[#C8A96B]" />
                   Captain: {myTeam.captainName} ({user.username})
                 </p>
               </div>
             </div>
 
-            <div className="space-y-2.5 pt-2 border-t border-slate-800">
+            <div className="space-y-2.5 pt-2 border-t border-[#325A48]">
               <button
                 type="button"
                 onClick={toggleMute}
-                className="w-full min-h-[48px] rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 flex items-center justify-between text-sm font-semibold text-white"
+                className="w-full min-h-[48px] rounded-xl border border-[#325A48] bg-[#142D24] px-4 py-3 flex items-center justify-between text-sm font-semibold text-[#F2EFE5]"
               >
                 <span>Auction Sound Effects</span>
                 {muted ? (
@@ -482,16 +480,16 @@ export function CaptainView() {
 
               <Link
                 to="/"
-                className="w-full min-h-[48px] rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 flex items-center justify-between text-sm font-semibold text-white"
+                className="w-full min-h-[48px] rounded-xl border border-[#325A48] bg-[#142D24] px-4 py-3 flex items-center justify-between text-sm font-semibold text-[#F2EFE5]"
               >
                 <span>Open Public Arena View</span>
-                <Tv className="w-4 h-4 text-amber-400" />
+                <Tv className="w-4 h-4 text-[#C8A96B]" />
               </Link>
 
               <button
                 type="button"
                 onClick={logout}
-                className="w-full min-h-[48px] rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 flex items-center justify-center gap-2 text-sm font-bold text-red-300"
+                className="w-full min-h-[48px] rounded-xl border border-red-400/40 bg-red-950/40 px-4 py-3 flex items-center justify-center gap-2 text-sm font-bold text-red-200"
               >
                 <LogOut className="w-4 h-4" />
                 Sign Out
@@ -505,9 +503,8 @@ export function CaptainView() {
       {/* DESKTOP / LAPTOP CAPTAIN DASHBOARD (>= 1024px) WITH SIDEBAR NAV     */}
       {/* =================================================================== */}
       <div className="hidden lg:flex gap-6 items-start">
-        {/* Left Sidebar Navigation */}
-        <aside className="w-64 shrink-0 rounded-3xl border border-slate-800 bg-[#0F1629]/95 p-5 sticky top-20 space-y-5">
-          <div className="flex items-center gap-3 pb-4 border-b border-slate-800">
+        <aside className="w-64 shrink-0 rounded-3xl border border-[#325A48] bg-[#244536] p-5 sticky top-20 space-y-5 shadow-xl">
+          <div className="flex items-center gap-3 pb-4 border-b border-[#325A48]">
             <div
               className="w-11 h-11 rounded-xl flex items-center justify-center font-display text-base font-bold text-white shadow-md shrink-0"
               style={{
@@ -517,9 +514,11 @@ export function CaptainView() {
               {myTeam.shortName}
             </div>
             <div className="min-w-0">
-              <p className="font-display text-lg font-bold text-white truncate">{myTeam.name}</p>
-              <p className="text-[11px] text-slate-400 flex items-center gap-1 truncate">
-                <Crown className="w-3 h-3 text-amber-400 shrink-0" />
+              <p className="font-display text-lg font-bold text-[#F2EFE5] truncate">
+                {myTeam.name}
+              </p>
+              <p className="text-[11px] text-[#A5B3A7] flex items-center gap-1 truncate">
+                <Crown className="w-3 h-3 text-[#C8A96B] shrink-0" />
                 {myTeam.captainName}
               </p>
             </div>
@@ -540,8 +539,8 @@ export function CaptainView() {
                   onClick={() => setDesktopSection(item.id)}
                   className={`w-full flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
                     active
-                      ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                      : 'text-slate-300 hover:bg-slate-800/80 border border-transparent'
+                      ? 'bg-[#142D24] text-[#C8A96B] border border-[#C8A96B]/50'
+                      : 'text-[#A5B3A7] hover:bg-[#1B372B] hover:text-[#F2EFE5] border border-transparent'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -552,7 +551,7 @@ export function CaptainView() {
 
             <Link
               to="/history"
-              className="w-full flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-300 hover:bg-slate-800/80"
+              className="w-full flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#A5B3A7] hover:bg-[#1B372B] hover:text-[#F2EFE5]"
             >
               <BarChart3 className="w-4 h-4" />
               <span>History & Stats</span>
@@ -560,17 +559,16 @@ export function CaptainView() {
 
             <Link
               to="/"
-              className="w-full flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-300 hover:bg-slate-800/80"
+              className="w-full flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#A5B3A7] hover:bg-[#1B372B] hover:text-[#F2EFE5]"
             >
               <Tv className="w-4 h-4" />
               <span>Public Arena</span>
             </Link>
           </nav>
 
-          {/* Sidebar Purse & Squad Metrics */}
-          <div className="space-y-2.5 pt-4 border-t border-slate-800">
-            <div className="rounded-xl bg-slate-900 border border-slate-800 p-3">
-              <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
+          <div className="space-y-2.5 pt-4 border-t border-[#325A48]">
+            <div className="rounded-xl bg-[#142D24] border border-[#325A48] p-3">
+              <div className="flex items-center gap-1.5 text-[11px] text-[#A5B3A7]">
                 <Wallet className="w-3.5 h-3.5 text-emerald-400" />
                 Remaining Purse
               </div>
@@ -580,20 +578,20 @@ export function CaptainView() {
             </div>
 
             <div className="grid grid-cols-2 gap-2">
-              <div className="rounded-xl bg-slate-900 border border-slate-800 p-2.5">
-                <p className="text-[10px] text-slate-400">Spent</p>
-                <p className="font-mono text-base font-bold text-white">{myTeam.totalSpent}</p>
+              <div className="rounded-xl bg-[#142D24] border border-[#325A48] p-2.5">
+                <p className="text-[10px] text-[#A5B3A7]">Spent</p>
+                <p className="font-mono text-base font-bold text-[#F2EFE5]">{myTeam.totalSpent}</p>
               </div>
-              <div className="rounded-xl bg-slate-900 border border-slate-800 p-2.5">
-                <p className="text-[10px] text-slate-400">Squad</p>
-                <p className="font-mono text-base font-bold text-white">
+              <div className="rounded-xl bg-[#142D24] border border-[#325A48] p-2.5">
+                <p className="text-[10px] text-[#A5B3A7]">Squad</p>
+                <p className="font-mono text-base font-bold text-[#F2EFE5]">
                   {myTeam.squadCount}/{config.maxSquadSize}
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+          <div className="pt-2 border-t border-[#325A48] flex items-center justify-between text-xs text-[#A5B3A7]">
             <span className="flex items-center gap-1.5">
               <User className="w-3.5 h-3.5" />
               {user.username}
@@ -601,16 +599,14 @@ export function CaptainView() {
             <button
               type="button"
               onClick={logout}
-              className="text-red-400 hover:text-red-300 font-semibold"
+              className="text-red-300 hover:text-red-200 font-semibold"
             >
               Logout
             </button>
           </div>
         </aside>
 
-        {/* Main Desktop Workspace */}
         <div className="flex-1 min-w-0 space-y-6">
-          {/* Live Bidding Section (Always shown on 'auction', plus quick top summary) */}
           {desktopSection === 'auction' && (
             <>
               <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
@@ -622,33 +618,32 @@ export function CaptainView() {
                     currentBids={currentBids}
                   />
 
-                  {/* Prominent Desktop Bidding Controls */}
-                  <div className="rounded-3xl border border-slate-800 bg-[#0F1629]/95 p-6 shadow-xl space-y-4">
+                  <div className="rounded-3xl border border-[#325A48] bg-[#244536] p-6 shadow-xl space-y-4">
                     {currentPlayer && (
                       <div
                         className={`rounded-2xl border p-4 flex items-center justify-between gap-3 ${
                           isHighestBidder
                             ? 'border-emerald-400/60 bg-emerald-500/15'
                             : opponentIsHighest
-                              ? 'border-amber-400/60 bg-amber-500/10'
-                              : 'border-slate-800 bg-slate-900/80'
+                              ? 'border-[#C8A96B]/60 bg-[#C8A96B]/15'
+                              : 'border-[#325A48] bg-[#142D24]'
                         }`}
                       >
                         <div className="flex items-center gap-3">
                           {isHighestBidder ? (
                             <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0" />
                           ) : (
-                            <Gavel className="w-6 h-6 text-amber-400 shrink-0" />
+                            <Gavel className="w-6 h-6 text-[#C8A96B] shrink-0" />
                           )}
                           <div>
-                            <p className="font-display text-xl font-bold text-white">
+                            <p className="font-display text-xl font-bold text-[#F2EFE5]">
                               {isHighestBidder
                                 ? 'YOU HOLD THE HIGHEST BID!'
                                 : opponentIsHighest && opponentTeam
                                   ? `${opponentTeam.name} holds the highest bid (${state.currentBid} pts)`
                                   : `Opening bid starts at ${currentPlayer.basePrice} pts`}
                             </p>
-                            <p className="text-xs text-slate-300">
+                            <p className="text-xs text-[#A5B3A7]">
                               {isHighestBidder
                                 ? 'Hold steady — countdown is running in your favor.'
                                 : opponentTeam
@@ -664,8 +659,8 @@ export function CaptainView() {
                       <div
                         className={`rounded-xl border px-4 py-2.5 text-xs font-medium ${
                           feedback.type === 'success'
-                            ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
-                            : 'border-red-500/40 bg-red-500/10 text-red-300'
+                            ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-200'
+                            : 'border-red-400/50 bg-red-950/50 text-red-200'
                         }`}
                       >
                         {feedback.text}
@@ -673,7 +668,7 @@ export function CaptainView() {
                     )}
 
                     {disabledReason && (
-                      <div className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/90 px-4 py-2.5 text-xs text-amber-300">
+                      <div className="flex items-center gap-2 rounded-xl border border-[#325A48] bg-[#142D24] px-4 py-2.5 text-xs text-[#C8A96B]">
                         <AlertTriangle className="w-4 h-4 shrink-0" />
                         <span>{disabledReason}</span>
                       </div>
@@ -684,7 +679,7 @@ export function CaptainView() {
                         type="button"
                         disabled={!!disabledReason || bidding}
                         onClick={() => void placeBid(minNextBid)}
-                        className="col-span-2 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed py-4 px-6 font-display text-2xl font-bold text-slate-950 shadow-lg shadow-amber-500/20 transition-all flex items-center justify-center gap-2.5"
+                        className="col-span-2 rounded-2xl bg-[#C8A96B] hover:bg-[#D8BC82] disabled:bg-[#1B372B] disabled:text-[#A5B3A7]/40 disabled:cursor-not-allowed py-4 px-6 font-display text-2xl font-bold text-[#142D24] shadow-lg transition-all flex items-center justify-center gap-2.5"
                       >
                         <Gavel className="w-6 h-6" />
                         {bidding
@@ -704,12 +699,12 @@ export function CaptainView() {
                               type="button"
                               disabled={!!disabledReason || !canAffordJump || bidding}
                               onClick={() => void placeBid(jumpAmount)}
-                              className="rounded-2xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 disabled:border-slate-800 disabled:bg-slate-900 disabled:text-slate-600 disabled:cursor-not-allowed px-3 py-3 text-center transition-colors"
+                              className="rounded-2xl border border-[#C8A96B]/45 bg-[#142D24] hover:bg-[#1B372B] disabled:border-[#325A48] disabled:text-[#A5B3A7]/40 disabled:cursor-not-allowed px-3 py-3 text-center transition-colors"
                             >
-                              <span className="block text-[10px] font-bold uppercase tracking-wider text-amber-400">
+                              <span className="block text-[10px] font-bold uppercase tracking-wider text-[#C8A96B]">
                                 +{config.bidIncrement * mult}
                               </span>
-                              <span className="font-mono text-base font-bold text-white">
+                              <span className="font-mono text-base font-bold text-[#F2EFE5]">
                                 {currentPlayer ? jumpAmount : '--'}
                               </span>
                             </button>
@@ -720,22 +715,21 @@ export function CaptainView() {
                   </div>
                 </div>
 
-                {/* Right Column: Opponent Team Info + Activity */}
                 <div className="xl:col-span-4 space-y-5">
                   {opponentTeam && (
                     <div
-                      className={`rounded-2xl border bg-[#0F1629]/95 p-5 space-y-3 ${
+                      className={`rounded-2xl border bg-[#244536] p-5 space-y-3 shadow-lg ${
                         opponentIsHighest
-                          ? 'border-amber-400 ring-1 ring-amber-400/50'
-                          : 'border-slate-800'
+                          ? 'border-[#C8A96B] ring-1 ring-[#C8A96B]/60'
+                          : 'border-[#325A48]'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#A5B3A7]">
                           Opponent Team Status
                         </span>
                         {opponentIsHighest && (
-                          <span className="rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[10px] font-bold text-amber-300">
+                          <span className="rounded-full bg-[#C8A96B]/20 px-2.5 py-0.5 text-[10px] font-bold text-[#C8A96B]">
                             LEADING
                           </span>
                         )}
@@ -750,30 +744,30 @@ export function CaptainView() {
                           {opponentTeam.shortName}
                         </div>
                         <div>
-                          <h3 className="font-display text-xl font-bold text-white">
+                          <h3 className="font-display text-xl font-bold text-[#F2EFE5]">
                             {opponentTeam.name}
                           </h3>
-                          <p className="text-xs text-slate-400">
+                          <p className="text-xs text-[#A5B3A7]">
                             Captain: {opponentTeam.captainName}
                           </p>
                         </div>
                       </div>
                       <div className="grid grid-cols-3 gap-2 pt-1">
-                        <div className="rounded-xl bg-slate-900 border border-slate-800 p-2.5">
-                          <p className="text-[10px] text-slate-400">Purse</p>
+                        <div className="rounded-xl bg-[#142D24] border border-[#325A48] p-2.5">
+                          <p className="text-[10px] text-[#A5B3A7]">Purse</p>
                           <p className="font-mono text-base font-bold text-emerald-400">
                             {opponentTeam.remainingPurse}
                           </p>
                         </div>
-                        <div className="rounded-xl bg-slate-900 border border-slate-800 p-2.5">
-                          <p className="text-[10px] text-slate-400">Spent</p>
-                          <p className="font-mono text-base font-bold text-white">
+                        <div className="rounded-xl bg-[#142D24] border border-[#325A48] p-2.5">
+                          <p className="text-[10px] text-[#A5B3A7]">Spent</p>
+                          <p className="font-mono text-base font-bold text-[#F2EFE5]">
                             {opponentTeam.totalSpent}
                           </p>
                         </div>
-                        <div className="rounded-xl bg-slate-900 border border-slate-800 p-2.5">
-                          <p className="text-[10px] text-slate-400">Squad</p>
-                          <p className="font-mono text-base font-bold text-white">
+                        <div className="rounded-xl bg-[#142D24] border border-[#325A48] p-2.5">
+                          <p className="text-[10px] text-[#A5B3A7]">Squad</p>
+                          <p className="font-mono text-base font-bold text-[#F2EFE5]">
                             {opponentTeam.squadCount}/{config.maxSquadSize}
                           </p>
                         </div>
@@ -785,20 +779,19 @@ export function CaptainView() {
                 </div>
               </div>
 
-              {/* Desktop Purchased Players Grid */}
-              <section className="rounded-3xl border border-slate-800 bg-[#0F1629]/95 p-6">
+              <section className="rounded-3xl border border-[#325A48] bg-[#244536] p-6 shadow-lg">
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="font-display text-xl font-bold text-white uppercase tracking-wide flex items-center gap-2">
-                    <TrendingUp className="w-5 h-5 text-amber-400" />
+                  <h2 className="font-display text-xl font-bold text-[#F2EFE5] uppercase tracking-wide flex items-center gap-2">
+                    <TrendingUp className="w-5 h-5 text-[#C8A96B]" />
                     Purchased Players Grid ({myTeam.players.length}/{config.maxSquadSize})
                   </h2>
-                  <span className="text-xs text-slate-400 font-mono">
+                  <span className="text-xs text-[#A5B3A7] font-mono">
                     Total Spending: {myTeam.totalSpent} pts
                   </span>
                 </div>
 
                 {myTeam.players.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-slate-800 py-8 text-center text-sm text-slate-500">
+                  <div className="rounded-2xl border border-dashed border-[#325A48] py-8 text-center text-sm text-[#A5B3A7]">
                     No players purchased yet.
                   </div>
                 ) : (
@@ -806,7 +799,7 @@ export function CaptainView() {
                     {myTeam.players.map((p) => (
                       <div
                         key={p.id}
-                        className="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 flex items-center justify-between gap-3"
+                        className="rounded-2xl border border-[#325A48] bg-[#142D24] p-4 flex items-center justify-between gap-3"
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <PlayerAvatar
@@ -816,7 +809,7 @@ export function CaptainView() {
                             size="md"
                           />
                           <div className="min-w-0">
-                            <p className="font-semibold text-white truncate">{p.fullName}</p>
+                            <p className="font-semibold text-[#F2EFE5] truncate">{p.fullName}</p>
                             <div className="flex items-center gap-2 mt-1">
                               <span
                                 className={`rounded-md border px-2 py-0.5 text-[10px] font-semibold ${getRoleBadgeClasses(
@@ -825,13 +818,13 @@ export function CaptainView() {
                               >
                                 {formatRoleLabel(p.role)}
                               </span>
-                              <span className="font-mono text-[10px] text-slate-500">
+                              <span className="font-mono text-[10px] text-[#A5B3A7]">
                                 {p.playerCode}
                               </span>
                             </div>
                           </div>
                         </div>
-                        <span className="font-mono text-lg font-bold text-amber-400 shrink-0">
+                        <span className="font-mono text-lg font-bold text-[#C8A96B] shrink-0">
                           {p.soldPrice ?? 0} pts
                         </span>
                       </div>
@@ -843,13 +836,13 @@ export function CaptainView() {
           )}
 
           {desktopSection === 'squad' && (
-            <section className="rounded-3xl border border-slate-800 bg-[#0F1629]/95 p-6 space-y-5">
+            <section className="rounded-3xl border border-[#325A48] bg-[#244536] p-6 space-y-5 shadow-lg">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="font-display text-2xl font-bold text-white">
+                  <h2 className="font-display text-2xl font-bold text-[#F2EFE5]">
                     {myTeam.name} — Full Squad
                   </h2>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-[#A5B3A7]">
                     {myTeam.squadCount}/{config.maxSquadSize} players · {myTeam.remainingPurse} pts
                     remaining
                   </p>
@@ -857,13 +850,13 @@ export function CaptainView() {
                 <button
                   type="button"
                   onClick={() => setDesktopSection('auction')}
-                  className="rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950"
+                  className="rounded-xl bg-[#C8A96B] px-4 py-2 text-xs font-bold text-[#142D24]"
                 >
                   Back to Bidding Desk
                 </button>
               </div>
               {myTeam.players.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-slate-800 py-12 text-center text-sm text-slate-500">
+                <div className="rounded-2xl border border-dashed border-[#325A48] py-12 text-center text-sm text-[#A5B3A7]">
                   No players purchased yet.
                 </div>
               ) : (
@@ -871,7 +864,7 @@ export function CaptainView() {
                   {myTeam.players.map((p) => (
                     <div
                       key={p.id}
-                      className="rounded-2xl border border-slate-800 bg-slate-900 p-4 flex items-center justify-between gap-3"
+                      className="rounded-2xl border border-[#325A48] bg-[#142D24] p-4 flex items-center justify-between gap-3"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <PlayerAvatar
@@ -881,7 +874,7 @@ export function CaptainView() {
                           size="md"
                         />
                         <div className="min-w-0">
-                          <p className="font-semibold text-white truncate">{p.fullName}</p>
+                          <p className="font-semibold text-[#F2EFE5] truncate">{p.fullName}</p>
                           <span
                             className={`inline-block mt-1 rounded-md border px-2 py-0.5 text-[10px] font-semibold ${getRoleBadgeClasses(
                               p.role,
@@ -891,7 +884,7 @@ export function CaptainView() {
                           </span>
                         </div>
                       </div>
-                      <span className="font-mono text-lg font-bold text-amber-400 shrink-0">
+                      <span className="font-mono text-lg font-bold text-[#C8A96B] shrink-0">
                         {p.soldPrice ?? 0} pts
                       </span>
                     </div>
@@ -902,13 +895,13 @@ export function CaptainView() {
           )}
 
           {desktopSection === 'opponent' && opponentTeam && (
-            <section className="rounded-3xl border border-slate-800 bg-[#0F1629]/95 p-6 space-y-5">
+            <section className="rounded-3xl border border-[#325A48] bg-[#244536] p-6 space-y-5 shadow-lg">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="font-display text-2xl font-bold text-white">
+                  <h2 className="font-display text-2xl font-bold text-[#F2EFE5]">
                     {opponentTeam.name} — Opponent Scouting
                   </h2>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-[#A5B3A7]">
                     Captain: {opponentTeam.captainName} · Remaining Purse:{' '}
                     <strong className="text-emerald-400 font-mono">
                       {opponentTeam.remainingPurse} pts
@@ -918,13 +911,13 @@ export function CaptainView() {
                 <button
                   type="button"
                   onClick={() => setDesktopSection('auction')}
-                  className="rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950"
+                  className="rounded-xl bg-[#C8A96B] px-4 py-2 text-xs font-bold text-[#142D24]"
                 >
                   Back to Bidding Desk
                 </button>
               </div>
               {opponentTeam.players.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-slate-800 py-12 text-center text-sm text-slate-500">
+                <div className="rounded-2xl border border-dashed border-[#325A48] py-12 text-center text-sm text-[#A5B3A7]">
                   Opponent has not purchased any players yet.
                 </div>
               ) : (
@@ -932,10 +925,10 @@ export function CaptainView() {
                   {opponentTeam.players.map((p) => (
                     <div
                       key={p.id}
-                      className="rounded-2xl border border-slate-800 bg-slate-900 p-4 flex items-center justify-between gap-3"
+                      className="rounded-2xl border border-[#325A48] bg-[#142D24] p-4 flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0">
-                        <p className="font-semibold text-white truncate">{p.fullName}</p>
+                        <p className="font-semibold text-[#F2EFE5] truncate">{p.fullName}</p>
                         <span
                           className={`inline-block mt-1 rounded-md border px-2 py-0.5 text-[10px] font-semibold ${getRoleBadgeClasses(
                             p.role,
@@ -944,7 +937,7 @@ export function CaptainView() {
                           {formatRoleLabel(p.role)}
                         </span>
                       </div>
-                      <span className="font-mono text-lg font-bold text-amber-400 shrink-0">
+                      <span className="font-mono text-lg font-bold text-[#C8A96B] shrink-0">
                         {p.soldPrice ?? 0} pts
                       </span>
                     </div>

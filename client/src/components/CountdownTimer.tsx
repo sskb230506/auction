@@ -24,12 +24,12 @@ export function CountdownTimer({
   const isUrgent = phase === 'LIVE' && seconds <= 3 && seconds > 0;
   const strokeColor =
     phase !== 'LIVE'
-      ? '#475569'
+      ? '#325A48'
       : isUrgent
         ? '#EF4444'
         : seconds <= 5
-          ? '#F59E0B'
-          : '#10B981';
+          ? '#C8A96B'
+          : '#34D399';
 
   return (
     <motion.div
@@ -44,7 +44,7 @@ export function CountdownTimer({
           cy={size / 2}
           r={radius}
           fill="transparent"
-          stroke="rgba(30, 41, 59, 0.85)"
+          stroke="rgba(20, 45, 36, 0.9)"
           strokeWidth={strokeWidth}
         />
         <circle
@@ -64,11 +64,11 @@ export function CountdownTimer({
         <span
           className={`font-mono font-bold leading-none ${
             size >= 110 ? 'text-3xl' : 'text-2xl'
-          } ${isUrgent ? 'text-red-400' : 'text-white'}`}
+          } ${isUrgent ? 'text-red-400' : 'text-[#F2EFE5]'}`}
         >
           {phase === 'LIVE' || phase === 'PAUSED' ? `${seconds}s` : '--'}
         </span>
-        <span className="mt-1 text-[10px] font-semibold uppercase tracking-widest text-slate-400">
+        <span className="mt-1 text-[10px] font-semibold uppercase tracking-widest text-[#A5B3A7]">
           {phase === 'LIVE' ? 'Live' : phase === 'PAUSED' ? 'Paused' : 'Timer'}
         </span>
       </div>

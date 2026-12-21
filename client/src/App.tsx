@@ -21,7 +21,7 @@ const LoginPage = lazy(() =>
 function RouteLoader() {
   return (
     <div className="min-h-[60vh] flex items-center justify-center">
-      <div className="w-9 h-9 border-4 border-amber-400 border-t-transparent rounded-full animate-spin" />
+      <div className="w-9 h-9 border-4 border-[#C8A96B] border-t-transparent rounded-full animate-spin" />
     </div>
   );
 }
@@ -30,7 +30,7 @@ function AppShell() {
   const { tvMode } = useAuction();
 
   return (
-    <div className="min-h-screen arena-grid-bg text-slate-100 flex flex-col overflow-x-hidden">
+    <div className="min-h-screen arena-grid-bg text-[#F2EFE5] flex flex-col overflow-x-hidden">
       <Navbar />
       <main className={`flex-1 ${tvMode ? '' : 'pb-20 md:pb-6'}`}>
         <Suspense fallback={<RouteLoader />}>

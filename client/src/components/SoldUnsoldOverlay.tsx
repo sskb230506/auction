@@ -19,7 +19,7 @@ export function SoldUnsoldOverlay({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onDismiss}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 cursor-pointer"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0C1C16]/85 backdrop-blur-md p-4 cursor-pointer"
         >
           <motion.div
             initial={{ scale: 0.72, y: 30, opacity: 0 }}
@@ -28,8 +28,8 @@ export function SoldUnsoldOverlay({
             transition={{ type: 'spring', stiffness: 260, damping: 20 }}
             className={`relative max-w-lg w-full rounded-3xl border-2 p-8 text-center shadow-2xl ${
               announcement.result === 'SOLD'
-                ? 'border-emerald-400/60 bg-gradient-to-b from-emerald-950/90 to-slate-950 shadow-emerald-500/20'
-                : 'border-red-400/60 bg-gradient-to-b from-red-950/90 to-slate-950 shadow-red-500/20'
+                ? 'border-emerald-400/70 bg-gradient-to-b from-[#1E4736] to-[#142D24] shadow-emerald-950/60'
+                : 'border-red-400/70 bg-gradient-to-b from-[#3A1F23] to-[#142D24] shadow-red-950/60'
             }`}
           >
             <motion.div
@@ -59,33 +59,33 @@ export function SoldUnsoldOverlay({
               />
             </div>
 
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#F2EFE5]">
               {announcement.player.fullName}
             </h2>
-            <p className="text-sm text-slate-400 mt-1">{announcement.player.playerCode}</p>
+            <p className="text-sm text-[#A5B3A7] mt-1">{announcement.player.playerCode}</p>
 
             {announcement.result === 'SOLD' && announcement.team ? (
-              <div className="mt-6 rounded-2xl bg-slate-900/90 border border-slate-800 p-4">
-                <p className="text-xs uppercase tracking-widest text-slate-400">Acquired By</p>
+              <div className="mt-6 rounded-2xl bg-[#142D24]/90 border border-[#325A48] p-4">
+                <p className="text-xs uppercase tracking-widest text-[#A5B3A7]">Acquired By</p>
                 <p
                   className="font-display text-2xl font-bold mt-1"
                   style={{ color: announcement.team.primaryColor }}
                 >
                   {announcement.team.name}
                 </p>
-                <p className="mt-2 font-mono text-3xl font-bold text-emerald-400">
+                <p className="mt-2 font-mono text-3xl font-bold text-[#C8A96B]">
                   {announcement.finalPrice} pts
                 </p>
               </div>
             ) : (
-              <div className="mt-6 rounded-2xl bg-slate-900/90 border border-slate-800 p-4">
-                <p className="text-slate-300 font-medium">
+              <div className="mt-6 rounded-2xl bg-[#142D24]/90 border border-[#325A48] p-4">
+                <p className="text-[#F2EFE5] font-medium">
                   No bids received — moved to Unsold Pool
                 </p>
               </div>
             )}
 
-            <p className="mt-5 text-xs text-slate-500">Click anywhere to dismiss</p>
+            <p className="mt-5 text-xs text-[#A5B3A7]">Click anywhere to dismiss</p>
           </motion.div>
         </motion.div>
       )}

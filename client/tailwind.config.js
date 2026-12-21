@@ -9,14 +9,14 @@ export default {
         mono: ['JetBrains Mono', 'monospace'],
       },
       colors: {
-        arena: {
-          bg: '#070B14',
-          surface: '#0F1629',
-          card: '#141D35',
-          border: '#1F2B4D',
-          gold: '#F59E0B',
-          emerald: '#10B981',
-          crimson: '#EF4444',
+        club: {
+          bg: '#142D24',
+          surface: '#1B372B',
+          card: '#244536',
+          border: '#325A48',
+          accent: '#C8A96B',
+          cream: '#F2EFE5',
+          muted: '#A5B3A7',
         },
       },
     },

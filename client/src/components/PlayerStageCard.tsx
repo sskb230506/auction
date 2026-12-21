@@ -20,35 +20,35 @@ export function PlayerStageCard({
 
   if (!player) {
     return (
-      <div className="rounded-3xl border border-slate-800 bg-gradient-to-b from-[#131C34] to-[#0B1120] p-8 sm:p-12 text-center shadow-2xl">
-        <div className="mx-auto w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center mb-4">
+      <div className="rounded-3xl border border-[#325A48] bg-[#244536] p-8 sm:p-12 text-center shadow-2xl">
+        <div className="mx-auto w-16 h-16 rounded-2xl bg-[#142D24] border border-[#C8A96B]/40 flex items-center justify-center mb-4">
           {state.status === 'COMPLETED' ? (
-            <Award className="w-8 h-8 text-amber-400" />
+            <Award className="w-8 h-8 text-[#C8A96B]" />
           ) : (
-            <Gavel className="w-8 h-8 text-amber-400" />
+            <Gavel className="w-8 h-8 text-[#C8A96B]" />
           )}
         </div>
-        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-wide">
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#F2EFE5] tracking-wide">
           {state.status === 'COMPLETED'
             ? 'Auction Completed'
             : state.status === 'NOT_STARTED'
               ? 'Auction Arena Ready'
               : 'Waiting For Next Player'}
         </h2>
-        <p className="mt-2 text-slate-400 max-w-md mx-auto text-sm sm:text-base">
+        <p className="mt-2 text-[#A5B3A7] max-w-md mx-auto text-sm sm:text-base">
           {state.status === 'COMPLETED'
             ? 'All rounds have concluded. Check team squads and complete auction statistics below.'
             : 'The Auctioneer will bring the next player onto the podium shortly.'}
         </p>
-        <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-3 text-xs text-slate-300">
-          <span className="rounded-xl bg-slate-900 border border-slate-800 px-3 py-1.5">
-            Default Purse: <strong className="text-amber-400">{config.defaultPurse} pts</strong>
+        <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-3 text-xs text-[#F2EFE5]">
+          <span className="rounded-xl bg-[#142D24] border border-[#325A48] px-3 py-1.5">
+            Default Purse: <strong className="text-[#C8A96B]">{config.defaultPurse} pts</strong>
           </span>
-          <span className="rounded-xl bg-slate-900 border border-slate-800 px-3 py-1.5">
-            Bid Increment: <strong className="text-amber-400">+{config.bidIncrement} pts</strong>
+          <span className="rounded-xl bg-[#142D24] border border-[#325A48] px-3 py-1.5">
+            Bid Increment: <strong className="text-[#C8A96B]">+{config.bidIncrement} pts</strong>
           </span>
-          <span className="rounded-xl bg-slate-900 border border-slate-800 px-3 py-1.5">
-            Squad Limit: <strong className="text-amber-400">{config.maxSquadSize} players</strong>
+          <span className="rounded-xl bg-[#142D24] border border-[#325A48] px-3 py-1.5">
+            Squad Limit: <strong className="text-[#C8A96B]">{config.maxSquadSize} players</strong>
           </span>
         </div>
       </div>
@@ -72,37 +72,37 @@ export function PlayerStageCard({
         Bidding Live
       </span>
     ) : state.biddingPhase === 'PAUSED' ? (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-amber-300">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C8A96B]/20 border border-[#C8A96B]/50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#C8A96B]">
         <Clock className="w-4 h-4" />
         Bidding Paused
       </span>
     ) : (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/20 border border-sky-400/40 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-sky-300">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#142D24] border border-[#C8A96B]/40 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#C8A96B]">
         <Sparkles className="w-4 h-4" />
         On The Block
       </span>
     );
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-slate-700/80 bg-gradient-to-b from-[#16213E] via-[#10182E] to-[#0B1120] p-5 sm:p-7 shadow-2xl">
-      {/* Subtle dynamic team glow */}
+    <div className="relative overflow-hidden rounded-3xl border border-[#325A48] bg-[#244536] p-5 sm:p-7 shadow-2xl">
       {leadingTeam && (
         <div
-          className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full opacity-20 blur-3xl transition-colors duration-500"
+          className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full opacity-15 blur-3xl transition-colors duration-500"
           style={{ backgroundColor: leadingTeam.primaryColor }}
         />
       )}
 
       {/* Top Bar */}
-      <div className="relative flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800/80">
+      <div className="relative flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#325A48]">
         <div className="flex items-center gap-2.5">
-          <span className="font-mono text-xs font-semibold rounded-lg bg-slate-900/90 border border-slate-700 px-2.5 py-1 text-slate-300">
+          <span className="font-mono text-xs font-semibold rounded-lg bg-[#142D24] border border-[#325A48] px-2.5 py-1 text-[#F2EFE5]">
             {player.playerCode}
           </span>
           {phaseBadge}
         </div>
-        <div className="text-xs text-slate-400">
-          Increment: <span className="font-mono font-bold text-amber-400">+{config.bidIncrement} pts</span>
+        <div className="text-xs text-[#A5B3A7]">
+          Increment:{' '}
+          <span className="font-mono font-bold text-[#C8A96B]">+{config.bidIncrement} pts</span>
         </div>
       </div>
 
@@ -126,26 +126,26 @@ export function PlayerStageCard({
                 {formatRoleLabel(player.role)}
               </span>
             </div>
-            <h1 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight leading-none">
+            <h1 className="font-display text-3xl sm:text-5xl font-bold text-[#F2EFE5] tracking-tight leading-none">
               {player.fullName}
             </h1>
 
-            <div className="mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1 text-xs sm:text-sm text-slate-300">
+            <div className="mt-3 flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1 text-xs sm:text-sm text-[#A5B3A7]">
               {player.battingStyle && (
                 <span>
-                  Bat: <strong className="text-white">{player.battingStyle}</strong>
+                  Bat: <strong className="text-[#F2EFE5]">{player.battingStyle}</strong>
                 </span>
               )}
               {player.bowlingStyle && (
                 <span>
-                  Bowl: <strong className="text-white">{player.bowlingStyle}</strong>
+                  Bowl: <strong className="text-[#F2EFE5]">{player.bowlingStyle}</strong>
                 </span>
               )}
             </div>
 
-            <div className="mt-4 inline-flex items-center gap-2 rounded-xl bg-slate-900/90 border border-slate-800 px-3.5 py-2">
-              <span className="text-xs uppercase tracking-wider text-slate-400">Base Price</span>
-              <span className="font-mono text-lg font-bold text-amber-300">
+            <div className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#142D24] border border-[#325A48] px-3.5 py-2">
+              <span className="text-xs uppercase tracking-wider text-[#A5B3A7]">Base Price</span>
+              <span className="font-mono text-lg font-bold text-[#C8A96B]">
                 {player.basePrice} pts
               </span>
             </div>
@@ -169,19 +169,19 @@ export function PlayerStageCard({
           initial={{ scale: 0.97 }}
           animate={{ scale: 1 }}
           transition={{ duration: 0.2 }}
-          className="rounded-2xl border border-amber-500/30 bg-slate-950/70 p-4 sm:p-5"
+          className="rounded-2xl border border-[#C8A96B]/40 bg-[#142D24]/90 p-4 sm:p-5"
         >
-          <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#A5B3A7]">
             {state.currentBid > 0 ? 'Current Highest Bid' : 'Opening Bid Required'}
           </p>
-          <p className="mt-1 font-mono text-4xl sm:text-5xl font-bold text-amber-400 leading-none">
+          <p className="mt-1 font-mono text-4xl sm:text-5xl font-bold text-[#C8A96B] leading-none">
             {state.currentBid > 0 ? state.currentBid : player.basePrice}{' '}
-            <span className="text-lg font-sans font-semibold text-amber-500/80">pts</span>
+            <span className="text-lg font-sans font-semibold text-[#C8A96B]/80">pts</span>
           </p>
         </motion.div>
 
-        <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:p-5 flex flex-col justify-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+        <div className="rounded-2xl border border-[#325A48] bg-[#142D24]/90 p-4 sm:p-5 flex flex-col justify-center">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#A5B3A7]">
             {state.biddingPhase === 'SOLD_REVEAL' ? 'Sold To' : 'Highest Bidding Team'}
           </p>
           {leadingTeam ? (
@@ -201,11 +201,11 @@ export function PlayerStageCard({
                 >
                   {leadingTeam.name}
                 </p>
-                <p className="text-xs text-slate-400">Captain: {leadingTeam.captainName}</p>
+                <p className="text-xs text-[#A5B3A7]">Captain: {leadingTeam.captainName}</p>
               </div>
             </div>
           ) : (
-            <p className="mt-2 text-lg font-semibold text-slate-500">
+            <p className="mt-2 text-lg font-semibold text-[#A5B3A7]">
               {state.biddingPhase === 'UNSOLD_REVEAL' ? 'No Bids Received' : 'Awaiting Opening Bid'}
             </p>
           )}
@@ -214,8 +214,8 @@ export function PlayerStageCard({
 
       {/* Current Player Bid Sequence */}
       {currentBids.length > 0 && (
-        <div className="relative mt-5 pt-4 border-t border-slate-800/80">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+        <div className="relative mt-5 pt-4 border-t border-[#325A48]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#A5B3A7] mb-2">
             Recent Bids on {player.fullName}
           </p>
           <div className="flex flex-wrap gap-2">
@@ -224,8 +224,8 @@ export function PlayerStageCard({
                 key={b.id}
                 className={`inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs ${
                   idx === 0
-                    ? 'border-amber-400/50 bg-amber-500/15 text-amber-200 font-semibold'
-                    : 'border-slate-800 bg-slate-900/80 text-slate-300'
+                    ? 'border-[#C8A96B]/60 bg-[#C8A96B]/15 text-[#F2EFE5] font-semibold'
+                    : 'border-[#325A48] bg-[#142D24]/80 text-[#A5B3A7]'
                 }`}
               >
                 <span
@@ -233,7 +233,7 @@ export function PlayerStageCard({
                   style={{ backgroundColor: b.team.primaryColor }}
                 />
                 <span>{b.team.shortName}</span>
-                <span className="font-mono font-bold">{b.amount} pts</span>
+                <span className="font-mono font-bold text-[#C8A96B]">{b.amount} pts</span>
               </div>
             ))}
           </div>

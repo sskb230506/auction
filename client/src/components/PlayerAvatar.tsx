@@ -18,13 +18,13 @@ export function formatRoleLabel(role: PlayerRole): string {
 export function getRoleBadgeClasses(role: PlayerRole): string {
   switch (role) {
     case 'BATSMAN':
-      return 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+      return 'bg-[#142D24]/80 text-[#F2EFE5] border-[#C8A96B]/45';
     case 'BOWLER':
-      return 'bg-purple-500/15 text-purple-300 border-purple-500/30';
+      return 'bg-[#142D24]/80 text-[#D8BC82] border-[#C8A96B]/45';
     case 'ALL_ROUNDER':
-      return 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+      return 'bg-[#C8A96B]/20 text-[#F2EFE5] border-[#C8A96B]/60';
     case 'WICKETKEEPER':
-      return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+      return 'bg-emerald-500/15 text-emerald-200 border-emerald-400/40';
   }
 }
 
@@ -68,10 +68,10 @@ export function PlayerAvatar({
   };
 
   const gradientMap: Record<PlayerRole, string> = {
-    BATSMAN: 'from-sky-600/40 to-blue-900/60 border-sky-400/40',
-    BOWLER: 'from-purple-600/40 to-indigo-900/60 border-purple-400/40',
-    ALL_ROUNDER: 'from-amber-600/40 to-orange-900/60 border-amber-400/40',
-    WICKETKEEPER: 'from-emerald-600/40 to-teal-900/60 border-emerald-400/40',
+    BATSMAN: 'from-[#2D5744] to-[#142D24] border-[#C8A96B]/50',
+    BOWLER: 'from-[#294E3E] to-[#142D24] border-[#C8A96B]/50',
+    ALL_ROUNDER: 'from-[#375F4C] to-[#183329] border-[#C8A96B]/70',
+    WICKETKEEPER: 'from-[#265242] to-[#142D24] border-emerald-400/50',
   };
 
   if (photoUrl && !imgError) {
@@ -80,14 +80,14 @@ export function PlayerAvatar({
         src={photoUrl}
         alt={fullName}
         onError={() => setImgError(true)}
-        className={`${sizeMap[size]} rounded-2xl object-cover border-2 border-slate-700/80 shadow-xl bg-slate-900`}
+        className={`${sizeMap[size]} rounded-2xl object-cover border-2 border-[#C8A96B]/50 shadow-xl bg-[#142D24]`}
       />
     );
   }
 
   return (
     <div
-      className={`${sizeMap[size]} rounded-2xl bg-gradient-to-br ${gradientMap[role]} border-2 flex flex-col items-center justify-center font-display font-bold tracking-wider text-white shadow-xl select-none`}
+      className={`${sizeMap[size]} rounded-2xl bg-gradient-to-br ${gradientMap[role]} border-2 flex flex-col items-center justify-center font-display font-bold tracking-wider text-[#F2EFE5] shadow-xl select-none`}
     >
       <span>{initials || 'CR'}</span>
     </div>

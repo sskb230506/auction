@@ -43,26 +43,26 @@ export function Navbar() {
   const status = snapshot?.state.status ?? 'NOT_STARTED';
   const statusBadge =
     status === 'RUNNING'
-      ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
+      ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/40'
       : status === 'PAUSED'
-        ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
+        ? 'bg-[#C8A96B]/20 text-[#C8A96B] border-[#C8A96B]/40'
         : status === 'COMPLETED'
-          ? 'bg-sky-500/15 text-sky-300 border-sky-500/40'
-          : 'bg-slate-800 text-slate-300 border-slate-700';
+          ? 'bg-[#C8A96B]/15 text-[#F2EFE5] border-[#C8A96B]/40'
+          : 'bg-[#244536] text-[#A5B3A7] border-[#325A48]';
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#070B14]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#325A48]/80 bg-[#142D24]/95 backdrop-blur-md">
       <div className="mx-auto max-w-[1600px] px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
-          <Link to="/" className="flex items-center gap-2 group shrink-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20">
-              <Gavel className="w-4 h-4 sm:w-5 sm:h-5 text-slate-950" />
+          <Link to="/" className="flex items-center gap-2.5 group shrink-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#C8A96B] flex items-center justify-center shadow-md shadow-black/25">
+              <Gavel className="w-4 h-4 sm:w-5 sm:h-5 text-[#142D24]" />
             </div>
             <div className="min-w-0">
-              <span className="font-display text-base sm:text-xl font-bold tracking-wide text-white block leading-none truncate">
+              <span className="font-display text-base sm:text-xl font-bold tracking-wide text-[#F2EFE5] block leading-none truncate">
                 CRICKET AUCTION
               </span>
-              <span className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-amber-400 block">
+              <span className="text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-[#C8A96B] block">
                 Premier Arena Live
               </span>
             </div>
@@ -93,8 +93,8 @@ export function Navbar() {
                   to={item.to}
                   className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-sm font-medium transition-colors ${
                     active
-                      ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                      : 'text-slate-300 hover:bg-slate-800/80 hover:text-white border border-transparent'
+                      ? 'bg-[#244536] text-[#C8A96B] border border-[#C8A96B]/50 shadow-sm'
+                      : 'text-[#A5B3A7] hover:bg-[#244536]/70 hover:text-[#F2EFE5] border border-transparent'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -109,8 +109,8 @@ export function Navbar() {
             title={connected ? 'Real-time Socket Connected' : 'Reconnecting...'}
             className={`inline-flex items-center gap-1.5 rounded-full px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-medium border ${
               connected
-                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-                : 'border-red-500/30 bg-red-500/10 text-red-300'
+                ? 'border-emerald-400/30 bg-emerald-500/10 text-emerald-300'
+                : 'border-red-400/30 bg-red-500/10 text-red-300'
             }`}
           >
             <span
@@ -122,27 +122,29 @@ export function Navbar() {
           <button
             onClick={toggleMute}
             title={muted ? 'Unmute Sound Effects' : 'Mute Sound Effects'}
-            className="rounded-xl border border-slate-700/80 bg-slate-900/90 p-2 text-slate-300 hover:text-white hover:border-slate-600 transition-colors min-w-[36px] min-h-[36px] flex items-center justify-center"
+            className="rounded-xl border border-[#325A48] bg-[#244536] p-2 text-[#F2EFE5] hover:border-[#C8A96B]/60 transition-colors min-w-[36px] min-h-[36px] flex items-center justify-center"
           >
             {muted ? (
               <VolumeX className="w-4 h-4 text-red-400" />
             ) : (
-              <Volume2 className="w-4 h-4 text-amber-400" />
+              <Volume2 className="w-4 h-4 text-[#C8A96B]" />
             )}
           </button>
 
           {user ? (
-            <div className="flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/90 pl-2.5 pr-1 py-1">
+            <div className="flex items-center gap-1.5 rounded-xl border border-[#325A48] bg-[#244536] pl-2.5 pr-1 py-1">
               <div className="text-right hidden md:block">
-                <p className="text-xs font-semibold text-white leading-none">{user.displayName}</p>
-                <p className="text-[10px] text-amber-400 uppercase tracking-wider mt-0.5">
+                <p className="text-xs font-semibold text-[#F2EFE5] leading-none">
+                  {user.displayName}
+                </p>
+                <p className="text-[10px] text-[#C8A96B] uppercase tracking-wider mt-0.5">
                   {user.role}
                 </p>
               </div>
               <button
                 onClick={logout}
                 title="Sign out"
-                className="inline-flex items-center gap-1 rounded-lg bg-slate-800 hover:bg-slate-700 px-2 py-1.5 text-xs font-medium text-slate-200 transition-colors"
+                className="inline-flex items-center gap-1 rounded-lg bg-[#1B372B] hover:bg-[#142D24] px-2 py-1.5 text-xs font-medium text-[#F2EFE5] transition-colors"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Logout</span>
@@ -151,7 +153,7 @@ export function Navbar() {
           ) : (
             <Link
               to="/login"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-950 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#C8A96B] hover:bg-[#D8BC82] px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-bold text-[#142D24] transition-colors"
             >
               <LogIn className="w-4 h-4" />
               <span>Sign In</span>
@@ -170,7 +172,6 @@ export function MobileBottomNav() {
 
   if (tvMode) return null;
 
-  // Captain-specific 4-tab bottom navigation: Auction | My Team | History | Profile
   if (user?.role === 'CAPTAIN') {
     const search = new URLSearchParams(location.search);
     const activeTab = search.get('tab') || 'auction';
@@ -205,7 +206,7 @@ export function MobileBottomNav() {
     return (
       <nav
         aria-label="Captain Mobile Navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-800 bg-[#070B14]/95 backdrop-blur-lg pb-[env(safe-area-inset-bottom)]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[#325A48] bg-[#142D24]/95 backdrop-blur-lg pb-[env(safe-area-inset-bottom)]"
       >
         <div className="grid grid-cols-4 h-16">
           {captainTabs.map((tab) => {
@@ -215,10 +216,10 @@ export function MobileBottomNav() {
                 key={tab.label}
                 to={tab.to}
                 className={`flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors ${
-                  tab.active ? 'text-amber-400' : 'text-slate-400 hover:text-slate-200'
+                  tab.active ? 'text-[#C8A96B]' : 'text-[#A5B3A7] hover:text-[#F2EFE5]'
                 }`}
               >
-                <Icon className={`w-5 h-5 ${tab.active ? 'text-amber-400' : ''}`} />
+                <Icon className={`w-5 h-5 ${tab.active ? 'text-[#C8A96B]' : ''}`} />
                 <span>{tab.label}</span>
               </Link>
             );
@@ -228,7 +229,6 @@ export function MobileBottomNav() {
     );
   }
 
-  // Public / Admin mobile bottom navigation
   const publicTabs = [
     {
       to: '/',
@@ -260,7 +260,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Mobile Navigation"
-      className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-800 bg-[#070B14]/95 backdrop-blur-lg pb-[env(safe-area-inset-bottom)]"
+      className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[#325A48] bg-[#142D24]/95 backdrop-blur-lg pb-[env(safe-area-inset-bottom)]"
     >
       <div className="grid grid-cols-3 h-16">
         {publicTabs.map((tab) => {
@@ -270,7 +270,7 @@ export function MobileBottomNav() {
               key={tab.label}
               to={tab.to}
               className={`flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors ${
-                tab.active ? 'text-amber-400' : 'text-slate-400 hover:text-slate-200'
+                tab.active ? 'text-[#C8A96B]' : 'text-[#A5B3A7] hover:text-[#F2EFE5]'
               }`}
             >
               <Icon className="w-5 h-5" />

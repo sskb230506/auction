@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  AlertTriangle,
+  Archive,
   CheckCircle2,
   Download,
   Edit3,
@@ -19,8 +21,6 @@ import {
   Upload,
   Users,
   XCircle,
-  AlertTriangle,
-  Archive,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useAuction } from '../context/AuctionContext';
@@ -38,13 +38,11 @@ export function AdminPanel() {
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [selectedNextPlayerId, setSelectedNextPlayerId] = useState<string>('');
 
-  // Config form state
   const [defaultPurse, setDefaultPurse] = useState(1000);
   const [maxSquadSize, setMaxSquadSize] = useState(12);
   const [bidIncrement, setBidIncrement] = useState(10);
   const [countdownSeconds, setCountdownSeconds] = useState(10);
 
-  // Player form state
   const [editingPlayerId, setEditingPlayerId] = useState<string | null>(null);
   const [playerCode, setPlayerCode] = useState('');
   const [fullName, setFullName] = useState('');
@@ -54,10 +52,7 @@ export function AdminPanel() {
   const [basePrice, setBasePrice] = useState(50);
   const [photoUrl, setPhotoUrl] = useState('');
 
-  // Team editor modal/inline state
   const [editingTeam, setEditingTeam] = useState<Team | null>(null);
-
-  // Reset & Audit delete confirmation modals
   const [showResetModal, setShowResetModal] = useState(false);
   const [showDeleteAuditModal, setShowDeleteAuditModal] = useState(false);
   const [deleteAuditInput, setDeleteAuditInput] = useState('');
@@ -74,7 +69,7 @@ export function AdminPanel() {
   if (authLoading || loading || !snapshot) {
     return (
       <div className="min-h-[70vh] flex items-center justify-center">
-        <div className="w-10 h-10 border-4 border-amber-400 border-t-transparent rounded-full animate-spin" />
+        <div className="w-10 h-10 border-4 border-[#C8A96B] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -82,15 +77,15 @@ export function AdminPanel() {
   if (!user) {
     return (
       <div className="min-h-[70vh] flex items-center justify-center px-4">
-        <div className="max-w-md w-full rounded-3xl border border-slate-800 bg-[#0F1629] p-8 text-center">
-          <Lock className="w-10 h-10 text-amber-400 mx-auto mb-3" />
-          <h2 className="font-display text-2xl font-bold text-white">Admin Login Required</h2>
-          <p className="text-sm text-slate-400 mt-2">
+        <div className="max-w-md w-full rounded-3xl border border-[#325A48] bg-[#244536] p-8 text-center shadow-xl">
+          <Lock className="w-10 h-10 text-[#C8A96B] mx-auto mb-3" />
+          <h2 className="font-display text-2xl font-bold text-[#F2EFE5]">Admin Login Required</h2>
+          <p className="text-sm text-[#A5B3A7] mt-2">
             Sign in with Auctioneer Admin credentials to manage the live auction.
           </p>
           <Link
             to="/login"
-            className="mt-5 inline-flex items-center justify-center rounded-xl bg-amber-500 hover:bg-amber-400 px-5 py-2.5 text-sm font-bold text-slate-950"
+            className="mt-5 inline-flex items-center justify-center rounded-xl bg-[#C8A96B] hover:bg-[#D8BC82] px-5 py-2.5 text-sm font-bold text-[#142D24]"
           >
             Go to Login
           </Link>
@@ -102,15 +97,15 @@ export function AdminPanel() {
   if (user.role !== 'ADMIN') {
     return (
       <div className="min-h-[70vh] flex items-center justify-center px-4">
-        <div className="max-w-md w-full rounded-3xl border border-slate-800 bg-[#0F1629] p-8 text-center">
-          <ShieldAlert className="w-10 h-10 text-amber-400 mx-auto mb-3" />
-          <h2 className="font-display text-2xl font-bold text-white">Auctioneer Access Only</h2>
-          <p className="text-sm text-slate-400 mt-2">
+        <div className="max-w-md w-full rounded-3xl border border-[#325A48] bg-[#244536] p-8 text-center shadow-xl">
+          <ShieldAlert className="w-10 h-10 text-[#C8A96B] mx-auto mb-3" />
+          <h2 className="font-display text-2xl font-bold text-[#F2EFE5]">Auctioneer Access Only</h2>
+          <p className="text-sm text-[#A5B3A7] mt-2">
             Captains cannot access auctioneer controls or modify player/budget settings.
           </p>
           <Link
             to="/captain"
-            className="mt-5 inline-flex items-center justify-center rounded-xl bg-slate-800 hover:bg-slate-700 px-5 py-2.5 text-sm font-semibold text-white"
+            className="mt-5 inline-flex items-center justify-center rounded-xl bg-[#142D24] hover:bg-[#1B372B] border border-[#325A48] px-5 py-2.5 text-sm font-semibold text-[#F2EFE5]"
           >
             Return to Captain Console
           </Link>
@@ -256,55 +251,53 @@ export function AdminPanel() {
   };
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-6 space-y-6">
+    <div className="mx-auto max-w-[1600px] px-3 sm:px-4 py-5 sm:py-6 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-bold text-white">Auctioneer Control Panel</h1>
-          <p className="text-sm text-slate-400">
+          <h1 className="font-display text-3xl font-bold text-[#F2EFE5]">
+            Auctioneer Control Panel
+          </h1>
+          <p className="text-sm text-[#A5B3A7]">
             Manage live bidding rounds, player pool, team profiles, and auction rules
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            disabled={!!busyAction}
-            onClick={() => setShowResetModal(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 px-4 py-2 text-xs font-bold text-amber-300"
-          >
-            <RotateCcw className="w-4 h-4" />
-            Reset Auction Session
-          </button>
-        </div>
+        <button
+          type="button"
+          disabled={!!busyAction}
+          onClick={() => setShowResetModal(true)}
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8A96B]/50 bg-[#244536] hover:bg-[#1B372B] px-4 py-2 text-xs font-bold text-[#C8A96B]"
+        >
+          <RotateCcw className="w-4 h-4" />
+          Reset Auction Session
+        </button>
       </div>
 
       {notice && (
         <div
           className={`rounded-xl border px-4 py-3 text-sm font-medium ${
             notice.type === 'success'
-              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
-              : 'border-red-500/40 bg-red-500/10 text-red-300'
+              ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-200'
+              : 'border-red-400/50 bg-red-950/50 text-red-200'
           }`}
         >
           {notice.text}
         </div>
       )}
 
-      {/* Top Grid: Live Controls + Current Player Monitor */}
+      {/* Top Grid: Live Controls + Stage Preview */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Live Auction Lifecycle Controls */}
-        <div className="lg:col-span-7 rounded-2xl border border-slate-800 bg-[#0F1629]/95 p-5 space-y-5">
+        <div className="lg:col-span-7 rounded-2xl border border-[#325A48] bg-[#244536] p-5 space-y-5 shadow-lg">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-display text-xl font-bold text-white uppercase tracking-wide">
+            <h2 className="font-display text-xl font-bold text-[#F2EFE5] uppercase tracking-wide">
               Live Round Controls
             </h2>
-            <span className="text-xs text-slate-400">
-              Pool: <strong className="text-white">{availablePlayers.length}</strong> available ·{' '}
+            <span className="text-xs text-[#A5B3A7]">
+              Pool: <strong className="text-[#F2EFE5]">{availablePlayers.length}</strong> available ·{' '}
               <strong className="text-red-300">{unsoldPlayers.length}</strong> unsold
             </span>
           </div>
 
-          {/* Global Start/Pause/Complete */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <button
               type="button"
@@ -316,7 +309,7 @@ export function AdminPanel() {
                   'Auction started',
                 )
               }
-              className="rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-500 py-2.5 px-3 text-xs font-bold text-slate-950 flex items-center justify-center gap-1.5"
+              className="rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-[#142D24] disabled:text-[#A5B3A7]/40 py-2.5 px-3 text-xs font-bold text-[#142D24] flex items-center justify-center gap-1.5"
             >
               <Play className="w-4 h-4" />
               Start Auction
@@ -332,7 +325,7 @@ export function AdminPanel() {
                   'Auction paused',
                 )
               }
-              className="rounded-xl bg-amber-500 hover:bg-amber-400 disabled:bg-slate-800 disabled:text-slate-500 py-2.5 px-3 text-xs font-bold text-slate-950 flex items-center justify-center gap-1.5"
+              className="rounded-xl bg-[#C8A96B] hover:bg-[#D8BC82] disabled:bg-[#142D24] disabled:text-[#A5B3A7]/40 py-2.5 px-3 text-xs font-bold text-[#142D24] flex items-center justify-center gap-1.5"
             >
               <Pause className="w-4 h-4" />
               Pause Auction
@@ -348,9 +341,9 @@ export function AdminPanel() {
                   'Undid last auction result',
                 )
               }
-              className="rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 disabled:opacity-40 py-2.5 px-3 text-xs font-bold text-slate-200 flex items-center justify-center gap-1.5"
+              className="rounded-xl border border-[#325A48] bg-[#142D24] hover:bg-[#1B372B] disabled:opacity-40 py-2.5 px-3 text-xs font-bold text-[#F2EFE5] flex items-center justify-center gap-1.5"
             >
-              <Undo2 className="w-4 h-4 text-amber-400" />
+              <Undo2 className="w-4 h-4 text-[#C8A96B]" />
               Undo Last Result
             </button>
 
@@ -366,28 +359,28 @@ export function AdminPanel() {
                   'Auction marked as completed',
                 )
               }
-              className="rounded-xl border border-sky-500/40 bg-sky-500/15 hover:bg-sky-500/25 disabled:opacity-40 py-2.5 px-3 text-xs font-bold text-sky-300 flex items-center justify-center gap-1.5"
+              className="rounded-xl border border-[#C8A96B]/45 bg-[#142D24] hover:bg-[#1B372B] disabled:opacity-40 py-2.5 px-3 text-xs font-bold text-[#C8A96B] flex items-center justify-center gap-1.5"
             >
               <Flag className="w-4 h-4" />
               Complete Auction
             </button>
           </div>
 
-          {/* Select Next Player */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-4 space-y-3">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <div className="rounded-xl border border-[#325A48] bg-[#142D24]/90 p-4 space-y-3">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#A5B3A7]">
               Select Next Player ({availablePlayers.length} available)
             </label>
             <div className="flex flex-col sm:flex-row gap-2.5">
               <select
                 value={selectedNextPlayerId}
                 onChange={(e) => setSelectedNextPlayerId(e.target.value)}
-                className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none"
+                className="flex-1 rounded-xl border border-[#325A48] bg-[#1B372B] px-3 py-2.5 text-sm text-[#F2EFE5] focus:border-[#C8A96B] focus:outline-none"
               >
                 <option value="">Auto-pick next in queue</option>
                 {availablePlayers.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.playerCode} — {p.fullName} ({formatRoleLabel(p.role)}, Base: {p.basePrice} pts)
+                    {p.playerCode} — {p.fullName} ({formatRoleLabel(p.role)}, Base: {p.basePrice}{' '}
+                    pts)
                   </option>
                 ))}
               </select>
@@ -413,7 +406,7 @@ export function AdminPanel() {
                     'Loaded next player and opened live bidding',
                   )
                 }
-                className="rounded-xl bg-amber-500 hover:bg-amber-400 disabled:bg-slate-800 disabled:text-slate-500 px-4 py-2.5 text-xs font-bold text-slate-950 flex items-center justify-center gap-1.5 shrink-0"
+                className="rounded-xl bg-[#C8A96B] hover:bg-[#D8BC82] disabled:bg-[#244536] disabled:text-[#A5B3A7]/40 px-4 py-2.5 text-xs font-bold text-[#142D24] flex items-center justify-center gap-1.5 shrink-0"
               >
                 <SkipForward className="w-4 h-4" />
                 Bring On Block & Start
@@ -430,14 +423,13 @@ export function AdminPanel() {
                     'Unsold players returned to available pool',
                   )
                 }
-                className="text-xs font-semibold text-amber-400 hover:text-amber-300 disabled:opacity-40"
+                className="text-xs font-semibold text-[#C8A96B] hover:text-[#D8BC82] disabled:opacity-40"
               >
                 + Re-queue {unsoldPlayers.length} Unsold Player(s) for Accelerated Round
               </button>
             )}
           </div>
 
-          {/* Current Player Bidding & Verdict Controls */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <button
               type="button"
@@ -454,7 +446,7 @@ export function AdminPanel() {
                   'Bidding timer started',
                 )
               }
-              className="rounded-xl border border-emerald-500/40 bg-emerald-500/15 hover:bg-emerald-500/25 disabled:opacity-40 py-2.5 px-3 text-xs font-bold text-emerald-300"
+              className="rounded-xl border border-emerald-400/45 bg-emerald-500/15 hover:bg-emerald-500/25 disabled:opacity-40 py-2.5 px-3 text-xs font-bold text-emerald-300"
             >
               Start Bidding
             </button>
@@ -469,7 +461,7 @@ export function AdminPanel() {
                   'Bidding timer stopped',
                 )
               }
-              className="rounded-xl border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 disabled:opacity-40 py-2.5 px-3 text-xs font-bold text-amber-300"
+              className="rounded-xl border border-[#C8A96B]/50 bg-[#C8A96B]/15 hover:bg-[#C8A96B]/25 disabled:opacity-40 py-2.5 px-3 text-xs font-bold text-[#C8A96B]"
             >
               Stop Bidding
             </button>
@@ -489,7 +481,7 @@ export function AdminPanel() {
                   'Player declared SOLD',
                 )
               }
-              className="rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-800 disabled:text-slate-500 py-2.5 px-3 text-xs font-bold text-white flex items-center justify-center gap-1"
+              className="rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:bg-[#142D24] disabled:text-[#A5B3A7]/40 py-2.5 px-3 text-xs font-bold text-white flex items-center justify-center gap-1"
             >
               <CheckCircle2 className="w-4 h-4" />
               Declare SOLD
@@ -509,7 +501,7 @@ export function AdminPanel() {
                   'Player marked UNSOLD',
                 )
               }
-              className="rounded-xl bg-red-600 hover:bg-red-500 disabled:bg-slate-800 disabled:text-slate-500 py-2.5 px-3 text-xs font-bold text-white flex items-center justify-center gap-1"
+              className="rounded-xl bg-red-600 hover:bg-red-500 disabled:bg-[#142D24] disabled:text-[#A5B3A7]/40 py-2.5 px-3 text-xs font-bold text-white flex items-center justify-center gap-1"
             >
               <XCircle className="w-4 h-4" />
               Mark UNSOLD
@@ -517,29 +509,28 @@ export function AdminPanel() {
           </div>
         </div>
 
-        {/* Live Stage Preview & Team Snapshot */}
-        <div className="lg:col-span-5 rounded-2xl border border-slate-800 bg-[#0F1629]/95 p-5 flex flex-col justify-between gap-4">
+        <div className="lg:col-span-5 rounded-2xl border border-[#325A48] bg-[#244536] p-5 flex flex-col justify-between gap-4 shadow-lg">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#A5B3A7]">
                 Current On Stage
               </p>
-              <h3 className="font-display text-2xl font-bold text-white mt-1">
+              <h3 className="font-display text-2xl font-bold text-[#F2EFE5] mt-1">
                 {state.currentPlayer ? state.currentPlayer.fullName : 'None Selected'}
               </h3>
               {state.currentPlayer && (
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-[#A5B3A7] mt-0.5">
                   {state.currentPlayer.playerCode} · Base {state.currentPlayer.basePrice} pts
                 </p>
               )}
               <div className="mt-3">
-                <p className="text-[11px] uppercase tracking-wider text-slate-400">Current Bid</p>
-                <p className="font-mono text-3xl font-bold text-amber-400">
+                <p className="text-[11px] uppercase tracking-wider text-[#A5B3A7]">Current Bid</p>
+                <p className="font-mono text-3xl font-bold text-[#C8A96B]">
                   {state.currentBid} pts
                 </p>
-                <p className="text-xs text-slate-300 mt-0.5">
+                <p className="text-xs text-[#F2EFE5] mt-0.5">
                   Leading:{' '}
-                  <strong style={{ color: state.highestBidderTeam?.primaryColor ?? '#94A3B8' }}>
+                  <strong style={{ color: state.highestBidderTeam?.primaryColor ?? '#A5B3A7' }}>
                     {state.highestBidderTeam?.name ?? 'No bids yet'}
                   </strong>
                 </p>
@@ -553,18 +544,17 @@ export function AdminPanel() {
             />
           </div>
 
-          {/* Team Purse Summary + Edit Buttons */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-slate-800">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-[#325A48]">
             {teams.map((t) => (
               <div
                 key={t.id}
-                className="rounded-xl border border-slate-800 bg-slate-900/80 p-3 flex items-center justify-between gap-2"
+                className="rounded-xl border border-[#325A48] bg-[#142D24] p-3 flex items-center justify-between gap-2"
               >
                 <div className="min-w-0">
                   <p className="font-semibold text-sm truncate" style={{ color: t.primaryColor }}>
                     {t.name}
                   </p>
-                  <p className="text-xs text-slate-400 font-mono">
+                  <p className="text-xs text-[#A5B3A7] font-mono">
                     {t.remainingPurse} pts · {t.squadCount}/{config.maxSquadSize}
                   </p>
                 </div>
@@ -572,7 +562,7 @@ export function AdminPanel() {
                   type="button"
                   onClick={() => setEditingTeam(t)}
                   title="Edit Team Info"
-                  className="rounded-lg bg-slate-800 hover:bg-slate-700 p-1.5 text-slate-300"
+                  className="rounded-lg bg-[#244536] hover:bg-[#1B372B] border border-[#325A48] p-1.5 text-[#F2EFE5]"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                 </button>
@@ -584,59 +574,59 @@ export function AdminPanel() {
 
       {/* Team Edit Modal */}
       {editingTeam && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#0C1C16]/85 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={handleSaveTeam}
-            className="w-full max-w-md rounded-2xl border border-slate-700 bg-[#0F1629] p-6 space-y-4"
+            className="w-full max-w-md rounded-2xl border border-[#C8A96B]/50 bg-[#244536] p-6 space-y-4 shadow-2xl"
           >
-            <h3 className="font-display text-xl font-bold text-white">Edit Team Profile</h3>
+            <h3 className="font-display text-xl font-bold text-[#F2EFE5]">Edit Team Profile</h3>
             <div className="grid grid-cols-2 gap-3">
               <div className="col-span-2">
-                <label className="text-xs text-slate-400">Team Name</label>
+                <label className="text-xs text-[#A5B3A7]">Team Name</label>
                 <input
                   value={editingTeam.name}
                   onChange={(e) => setEditingTeam({ ...editingTeam, name: e.target.value })}
                   required
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white"
+                  className="mt-1 w-full rounded-xl border border-[#325A48] bg-[#142D24] px-3 py-2 text-sm text-[#F2EFE5]"
                 />
               </div>
               <div>
-                <label className="text-xs text-slate-400">Short Code</label>
+                <label className="text-xs text-[#A5B3A7]">Short Code</label>
                 <input
                   value={editingTeam.shortName}
                   onChange={(e) => setEditingTeam({ ...editingTeam, shortName: e.target.value })}
                   required
                   maxLength={6}
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white"
+                  className="mt-1 w-full rounded-xl border border-[#325A48] bg-[#142D24] px-3 py-2 text-sm text-[#F2EFE5]"
                 />
               </div>
               <div>
-                <label className="text-xs text-slate-400">Captain Name</label>
+                <label className="text-xs text-[#A5B3A7]">Captain Name</label>
                 <input
                   value={editingTeam.captainName}
                   onChange={(e) => setEditingTeam({ ...editingTeam, captainName: e.target.value })}
                   required
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white"
+                  className="mt-1 w-full rounded-xl border border-[#325A48] bg-[#142D24] px-3 py-2 text-sm text-[#F2EFE5]"
                 />
               </div>
               <div>
-                <label className="text-xs text-slate-400">Primary Color</label>
+                <label className="text-xs text-[#A5B3A7]">Primary Color</label>
                 <input
                   type="color"
                   value={editingTeam.primaryColor}
                   onChange={(e) => setEditingTeam({ ...editingTeam, primaryColor: e.target.value })}
-                  className="mt-1 w-full h-10 rounded-xl border border-slate-700 bg-slate-900 p-1"
+                  className="mt-1 w-full h-10 rounded-xl border border-[#325A48] bg-[#142D24] p-1"
                 />
               </div>
               <div>
-                <label className="text-xs text-slate-400">Secondary Color</label>
+                <label className="text-xs text-[#A5B3A7]">Secondary Color</label>
                 <input
                   type="color"
                   value={editingTeam.secondaryColor}
                   onChange={(e) =>
                     setEditingTeam({ ...editingTeam, secondaryColor: e.target.value })
                   }
-                  className="mt-1 w-full h-10 rounded-xl border border-slate-700 bg-slate-900 p-1"
+                  className="mt-1 w-full h-10 rounded-xl border border-[#325A48] bg-[#142D24] p-1"
                 />
               </div>
             </div>
@@ -644,13 +634,13 @@ export function AdminPanel() {
               <button
                 type="button"
                 onClick={() => setEditingTeam(null)}
-                className="rounded-xl bg-slate-800 px-4 py-2 text-xs font-semibold text-slate-300"
+                className="rounded-xl bg-[#142D24] px-4 py-2 text-xs font-semibold text-[#A5B3A7]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950"
+                className="rounded-xl bg-[#C8A96B] px-4 py-2 text-xs font-bold text-[#142D24]"
               >
                 Save Team
               </button>
@@ -663,56 +653,56 @@ export function AdminPanel() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <form
           onSubmit={handleSaveConfig}
-          className="lg:col-span-5 rounded-2xl border border-slate-800 bg-[#0F1629]/95 p-5 space-y-4"
+          className="lg:col-span-5 rounded-2xl border border-[#325A48] bg-[#244536] p-5 space-y-4 shadow-lg"
         >
           <div className="flex items-center gap-2">
-            <Settings className="w-5 h-5 text-amber-400" />
-            <h2 className="font-display text-xl font-bold text-white uppercase tracking-wide">
+            <Settings className="w-5 h-5 text-[#C8A96B]" />
+            <h2 className="font-display text-xl font-bold text-[#F2EFE5] uppercase tracking-wide">
               Auction Rules & Config
             </h2>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-slate-400">Default Purse (pts)</label>
+              <label className="text-xs text-[#A5B3A7]">Default Purse (pts)</label>
               <input
                 type="number"
                 min={100}
                 value={defaultPurse}
                 onChange={(e) => setDefaultPurse(Number(e.target.value))}
-                className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white font-mono"
+                className="mt-1 w-full rounded-xl border border-[#325A48] bg-[#142D24] px-3 py-2 text-sm text-[#F2EFE5] font-mono"
               />
             </div>
             <div>
-              <label className="text-xs text-slate-400">Max Squad Size</label>
+              <label className="text-xs text-[#A5B3A7]">Max Squad Size</label>
               <input
                 type="number"
                 min={2}
                 max={30}
                 value={maxSquadSize}
                 onChange={(e) => setMaxSquadSize(Number(e.target.value))}
-                className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white font-mono"
+                className="mt-1 w-full rounded-xl border border-[#325A48] bg-[#142D24] px-3 py-2 text-sm text-[#F2EFE5] font-mono"
               />
             </div>
             <div>
-              <label className="text-xs text-slate-400">Bid Increment (pts)</label>
+              <label className="text-xs text-[#A5B3A7]">Bid Increment (pts)</label>
               <input
                 type="number"
                 min={1}
                 value={bidIncrement}
                 onChange={(e) => setBidIncrement(Number(e.target.value))}
-                className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white font-mono"
+                className="mt-1 w-full rounded-xl border border-[#325A48] bg-[#142D24] px-3 py-2 text-sm text-[#F2EFE5] font-mono"
               />
             </div>
             <div>
-              <label className="text-xs text-slate-400">Countdown (seconds)</label>
+              <label className="text-xs text-[#A5B3A7]">Countdown (seconds)</label>
               <input
                 type="number"
                 min={3}
                 max={120}
                 value={countdownSeconds}
                 onChange={(e) => setCountdownSeconds(Number(e.target.value))}
-                className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white font-mono"
+                className="mt-1 w-full rounded-xl border border-[#325A48] bg-[#142D24] px-3 py-2 text-sm text-[#F2EFE5] font-mono"
               />
             </div>
           </div>
@@ -720,21 +710,21 @@ export function AdminPanel() {
           <button
             type="submit"
             disabled={!!busyAction}
-            className="w-full rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 py-2.5 text-xs font-bold text-white transition-colors"
+            className="w-full rounded-xl bg-[#142D24] hover:bg-[#1B372B] border border-[#C8A96B]/45 py-2.5 text-xs font-bold text-[#C8A96B] transition-colors"
           >
             Save Configuration
           </button>
-          <p className="text-[11px] text-slate-500">
-            Note: Updating Default Purse applies to both teams automatically before the auction starts.
+          <p className="text-[11px] text-[#A5B3A7]">
+            Note: Updating Default Purse applies to both teams automatically before the auction
+            starts.
           </p>
         </form>
 
-        {/* Add / Edit Player & Bulk CSV/Excel Import */}
-        <div className="lg:col-span-7 rounded-2xl border border-slate-800 bg-[#0F1629]/95 p-5 space-y-4">
+        <div className="lg:col-span-7 rounded-2xl border border-[#325A48] bg-[#244536] p-5 space-y-4 shadow-lg">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Users className="w-5 h-5 text-amber-400" />
-              <h2 className="font-display text-xl font-bold text-white uppercase tracking-wide">
+              <Users className="w-5 h-5 text-[#C8A96B]" />
+              <h2 className="font-display text-xl font-bold text-[#F2EFE5] uppercase tracking-wide">
                 Player Registration ({players.length})
               </h2>
             </div>
@@ -742,13 +732,13 @@ export function AdminPanel() {
             <div className="flex flex-wrap items-center gap-2">
               <a
                 href={getExportUrl('template')}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#325A48] bg-[#142D24] hover:bg-[#1B372B] px-3 py-1.5 text-xs font-semibold text-[#F2EFE5]"
               >
-                <Download className="w-3.5 h-3.5 text-amber-400" />
+                <Download className="w-3.5 h-3.5 text-[#C8A96B]" />
                 CSV Template
               </a>
               <label
-                className={`inline-flex items-center gap-1.5 rounded-xl border border-sky-500/40 bg-sky-500/15 hover:bg-sky-500/25 px-3 py-1.5 text-xs font-semibold text-sky-300 cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 rounded-xl border border-[#C8A96B]/50 bg-[#142D24] hover:bg-[#1B372B] px-3 py-1.5 text-xs font-semibold text-[#C8A96B] cursor-pointer ${
                   !canEditPlayers ? 'opacity-40 pointer-events-none' : ''
                 }`}
               >
@@ -767,8 +757,9 @@ export function AdminPanel() {
           </div>
 
           {!canEditPlayers && (
-            <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2 text-xs text-amber-300">
-              Player additions, edits, and deletions are locked once the auction starts (use Reset Auction to unlock).
+            <div className="rounded-xl border border-[#C8A96B]/40 bg-[#142D24] px-3.5 py-2 text-xs text-[#C8A96B]">
+              Player additions, edits, and deletions are locked once the auction starts (use Reset
+              Auction to unlock).
             </div>
           )}
 
@@ -779,7 +770,7 @@ export function AdminPanel() {
               onChange={(e) => setPlayerCode(e.target.value)}
               disabled={!canEditPlayers}
               required
-              className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white disabled:opacity-50"
+              className="rounded-xl border border-[#325A48] bg-[#142D24] px-3 py-2 text-sm text-[#F2EFE5] placeholder-[#A5B3A7]/60 disabled:opacity-50"
             />
             <input
               placeholder="Full Name"
@@ -787,13 +778,13 @@ export function AdminPanel() {
               onChange={(e) => setFullName(e.target.value)}
               disabled={!canEditPlayers}
               required
-              className="sm:col-span-2 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white disabled:opacity-50"
+              className="sm:col-span-2 rounded-xl border border-[#325A48] bg-[#142D24] px-3 py-2 text-sm text-[#F2EFE5] placeholder-[#A5B3A7]/60 disabled:opacity-50"
             />
             <select
               value={role}
               onChange={(e) => setRole(e.target.value as PlayerRole)}
               disabled={!canEditPlayers}
-              className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white disabled:opacity-50"
+              className="rounded-xl border border-[#325A48] bg-[#142D24] px-3 py-2 text-sm text-[#F2EFE5] disabled:opacity-50"
             >
               <option value="BATSMAN">Batsman</option>
               <option value="BOWLER">Bowler</option>
@@ -808,34 +799,34 @@ export function AdminPanel() {
               onChange={(e) => setBasePrice(Number(e.target.value))}
               disabled={!canEditPlayers}
               required
-              className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white font-mono disabled:opacity-50"
+              className="rounded-xl border border-[#325A48] bg-[#142D24] px-3 py-2 text-sm text-[#F2EFE5] font-mono disabled:opacity-50"
             />
             <input
               placeholder="Photo URL (optional)"
               value={photoUrl}
               onChange={(e) => setPhotoUrl(e.target.value)}
               disabled={!canEditPlayers}
-              className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white disabled:opacity-50"
+              className="rounded-xl border border-[#325A48] bg-[#142D24] px-3 py-2 text-sm text-[#F2EFE5] placeholder-[#A5B3A7]/60 disabled:opacity-50"
             />
             <input
               placeholder="Batting Style (optional)"
               value={battingStyle}
               onChange={(e) => setBattingStyle(e.target.value)}
               disabled={!canEditPlayers}
-              className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white disabled:opacity-50"
+              className="rounded-xl border border-[#325A48] bg-[#142D24] px-3 py-2 text-sm text-[#F2EFE5] placeholder-[#A5B3A7]/60 disabled:opacity-50"
             />
             <input
               placeholder="Bowling Style (optional)"
               value={bowlingStyle}
               onChange={(e) => setBowlingStyle(e.target.value)}
               disabled={!canEditPlayers}
-              className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white disabled:opacity-50"
+              className="rounded-xl border border-[#325A48] bg-[#142D24] px-3 py-2 text-sm text-[#F2EFE5] placeholder-[#A5B3A7]/60 disabled:opacity-50"
             />
             <div className="flex gap-2">
               <button
                 type="submit"
                 disabled={!canEditPlayers || !!busyAction}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:bg-slate-800 disabled:text-slate-500 py-2 px-3 text-xs font-bold text-slate-950"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#C8A96B] hover:bg-[#D8BC82] disabled:bg-[#142D24] disabled:text-[#A5B3A7]/40 py-2 px-3 text-xs font-bold text-[#142D24]"
               >
                 <Plus className="w-4 h-4" />
                 {editingPlayerId ? 'Update Player' : 'Add Player'}
@@ -844,7 +835,7 @@ export function AdminPanel() {
                 <button
                   type="button"
                   onClick={resetPlayerForm}
-                  className="rounded-xl bg-slate-800 px-3 py-2 text-xs text-slate-300"
+                  className="rounded-xl bg-[#142D24] px-3 py-2 text-xs text-[#A5B3A7]"
                 >
                   Cancel
                 </button>
@@ -855,14 +846,14 @@ export function AdminPanel() {
       </div>
 
       {/* Registered Players Table */}
-      <div className="rounded-2xl border border-slate-800 bg-[#0F1629]/95 p-5">
-        <h3 className="font-display text-lg font-bold text-white uppercase tracking-wide mb-3">
+      <div className="rounded-2xl border border-[#325A48] bg-[#244536] p-5 shadow-lg">
+        <h3 className="font-display text-lg font-bold text-[#F2EFE5] uppercase tracking-wide mb-3">
           Registered Players Roster
         </h3>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400">
+              <tr className="border-b border-[#325A48] text-xs uppercase tracking-wider text-[#A5B3A7]">
                 <th className="py-2.5 px-3">ID</th>
                 <th className="py-2.5 px-3">Player</th>
                 <th className="py-2.5 px-3">Role</th>
@@ -872,11 +863,11 @@ export function AdminPanel() {
                 <th className="py-2.5 px-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/70">
+            <tbody className="divide-y divide-[#325A48]/60">
               {players.map((p) => (
-                <tr key={p.id} className="hover:bg-slate-900/60">
-                  <td className="py-2.5 px-3 font-mono text-xs text-slate-400">{p.playerCode}</td>
-                  <td className="py-2.5 px-3 font-semibold text-white">{p.fullName}</td>
+                <tr key={p.id} className="hover:bg-[#1B372B]/70">
+                  <td className="py-2.5 px-3 font-mono text-xs text-[#A5B3A7]">{p.playerCode}</td>
+                  <td className="py-2.5 px-3 font-semibold text-[#F2EFE5]">{p.fullName}</td>
                   <td className="py-2.5 px-3">
                     <span
                       className={`inline-block rounded-md border px-2 py-0.5 text-[10px] font-semibold ${getRoleBadgeClasses(
@@ -886,12 +877,12 @@ export function AdminPanel() {
                       {formatRoleLabel(p.role)}
                     </span>
                   </td>
-                  <td className="py-2.5 px-3 text-xs text-slate-400">
+                  <td className="py-2.5 px-3 text-xs text-[#A5B3A7]">
                     {[p.battingStyle, p.bowlingStyle].filter(Boolean).join(' · ') || '—'}
                   </td>
-                  <td className="py-2.5 px-3 font-mono text-amber-300">{p.basePrice}</td>
+                  <td className="py-2.5 px-3 font-mono text-[#C8A96B]">{p.basePrice}</td>
                   <td className="py-2.5 px-3">
-                    <span className="text-xs font-semibold text-slate-300">
+                    <span className="text-xs font-semibold text-[#F2EFE5]">
                       {p.status}
                       {p.status === 'SOLD' && p.team
                         ? ` (${p.team.shortName} · ${p.soldPrice})`
@@ -904,7 +895,7 @@ export function AdminPanel() {
                         type="button"
                         disabled={!canEditPlayers}
                         onClick={() => startEditPlayer(p)}
-                        className="rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-30 p-1.5 text-slate-300"
+                        className="rounded-lg bg-[#142D24] hover:bg-[#1B372B] border border-[#325A48] disabled:opacity-30 p-1.5 text-[#F2EFE5]"
                         title="Edit player"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
@@ -921,7 +912,7 @@ export function AdminPanel() {
                             );
                           }
                         }}
-                        className="rounded-lg bg-slate-800 hover:bg-red-500/20 disabled:opacity-30 p-1.5 text-red-400"
+                        className="rounded-lg bg-[#142D24] hover:bg-red-950/60 border border-[#325A48] disabled:opacity-30 p-1.5 text-red-400"
                         title="Remove player"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -941,11 +932,11 @@ export function AdminPanel() {
           <QrJoinCard />
         </div>
 
-        <div className="lg:col-span-7 rounded-2xl border border-slate-800 bg-[#0F1629]/95 p-5 space-y-4">
+        <div className="lg:col-span-7 rounded-2xl border border-[#325A48] bg-[#244536] p-5 space-y-4 shadow-lg">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Archive className="w-5 h-5 text-amber-400" />
-              <h3 className="font-display text-lg font-bold text-white uppercase tracking-wide">
+              <Archive className="w-5 h-5 text-[#C8A96B]" />
+              <h3 className="font-display text-lg font-bold text-[#F2EFE5] uppercase tracking-wide">
                 Archived Auction Sessions (Audit Log)
               </h3>
             </div>
@@ -956,7 +947,7 @@ export function AdminPanel() {
                   setDeleteAuditInput('');
                   setShowDeleteAuditModal(true);
                 }}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-red-500/40 bg-red-500/10 hover:bg-red-500/20 px-3 py-1.5 text-xs font-semibold text-red-300"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-red-400/40 bg-red-950/40 hover:bg-red-950/60 px-3 py-1.5 text-xs font-semibold text-red-200"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 Permanently Clear Audit Logs
@@ -964,13 +955,13 @@ export function AdminPanel() {
             )}
           </div>
 
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#A5B3A7]">
             Resetting the current session preserves a permanent audit record of prior sessions here.
             Deleting audit logs is an irreversible administrative action.
           </p>
 
           {sessionAudits.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-800 py-8 text-center text-xs text-slate-500">
+            <div className="rounded-xl border border-dashed border-[#325A48] py-8 text-center text-xs text-[#A5B3A7]">
               No archived sessions yet. When you reset an active or completed auction, a snapshot
               is automatically saved here.
             </div>
@@ -979,20 +970,20 @@ export function AdminPanel() {
               {sessionAudits.map((audit) => (
                 <div
                   key={audit.id}
-                  className="rounded-xl border border-slate-800 bg-slate-900/80 p-3.5 flex flex-wrap items-center justify-between gap-3"
+                  className="rounded-xl border border-[#325A48] bg-[#142D24] p-3.5 flex flex-wrap items-center justify-between gap-3"
                 >
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-display text-base font-bold text-white">
+                      <span className="font-display text-base font-bold text-[#F2EFE5]">
                         Session #{audit.sessionNumber}
                       </span>
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[11px] text-[#A5B3A7]">
                         Reset by <strong>{audit.resetBy}</strong> ·{' '}
                         {new Date(audit.createdAt).toLocaleString()}
                       </span>
                     </div>
                     {audit.mostExpensiveSummary && (
-                      <p className="text-xs text-amber-300 mt-1">
+                      <p className="text-xs text-[#C8A96B] mt-1">
                         Top Sale: {audit.mostExpensiveSummary}
                       </p>
                     )}
@@ -1000,7 +991,7 @@ export function AdminPanel() {
                   <div className="flex items-center gap-3 text-xs font-mono">
                     <span className="text-emerald-400">{audit.totalSold} Sold</span>
                     <span className="text-red-400">{audit.totalUnsold} Unsold</span>
-                    <span className="text-white font-bold">{audit.totalSpent} pts</span>
+                    <span className="text-[#F2EFE5] font-bold">{audit.totalSpent} pts</span>
                   </div>
                 </div>
               ))}
@@ -1011,21 +1002,21 @@ export function AdminPanel() {
 
       {/* Reset Current Session Confirmation Modal */}
       {showResetModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-md rounded-2xl border border-amber-500/40 bg-[#0F1629] p-6 space-y-4 shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-[#0C1C16]/85 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-md rounded-2xl border border-[#C8A96B]/60 bg-[#244536] p-6 space-y-4 shadow-2xl">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center shrink-0">
-                <AlertTriangle className="w-5 h-5 text-amber-400" />
+              <div className="w-10 h-10 rounded-xl bg-[#142D24] border border-[#C8A96B]/40 flex items-center justify-center shrink-0">
+                <AlertTriangle className="w-5 h-5 text-[#C8A96B]" />
               </div>
               <div>
-                <h3 className="font-display text-xl font-bold text-white">
+                <h3 className="font-display text-xl font-bold text-[#F2EFE5]">
                   Reset Current Auction Session?
                 </h3>
-                <p className="text-xs text-slate-400">Admin-only session reset</p>
+                <p className="text-xs text-[#A5B3A7]">Admin-only session reset</p>
               </div>
             </div>
 
-            <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3.5 text-xs text-slate-300 space-y-1.5">
+            <div className="rounded-xl bg-[#142D24] border border-[#325A48] p-3.5 text-xs text-[#F2EFE5] space-y-1.5">
               <p>• All players return to AVAILABLE status with zero assigned team.</p>
               <p>• Both teams&apos; remaining purses reset to {config.defaultPurse} pts.</p>
               <p>• Active bids, countdown timers, and current stage status are cleared.</p>
@@ -1038,7 +1029,7 @@ export function AdminPanel() {
               <button
                 type="button"
                 onClick={() => setShowResetModal(false)}
-                className="rounded-xl bg-slate-800 hover:bg-slate-700 px-4 py-2 text-xs font-semibold text-slate-200"
+                className="rounded-xl bg-[#142D24] hover:bg-[#1B372B] px-4 py-2 text-xs font-semibold text-[#F2EFE5]"
               >
                 Cancel
               </button>
@@ -1052,7 +1043,7 @@ export function AdminPanel() {
                     'Auction session reset (previous session archived to Audit Log)',
                   );
                 }}
-                className="rounded-xl bg-amber-500 hover:bg-amber-400 px-4 py-2 text-xs font-bold text-slate-950"
+                className="rounded-xl bg-[#C8A96B] hover:bg-[#D8BC82] px-4 py-2 text-xs font-bold text-[#142D24]"
               >
                 Confirm Session Reset
               </button>
@@ -1063,22 +1054,22 @@ export function AdminPanel() {
 
       {/* Permanently Delete Audit Logs Modal */}
       {showDeleteAuditModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-md rounded-2xl border border-red-500/50 bg-[#0F1629] p-6 space-y-4 shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-[#0C1C16]/85 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-md rounded-2xl border border-red-400/50 bg-[#244536] p-6 space-y-4 shadow-2xl">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-red-500/20 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-red-950/60 flex items-center justify-center shrink-0">
                 <Trash2 className="w-5 h-5 text-red-400" />
               </div>
               <div>
-                <h3 className="font-display text-xl font-bold text-white">
+                <h3 className="font-display text-xl font-bold text-[#F2EFE5]">
                   Permanently Delete Audit Logs?
                 </h3>
                 <p className="text-xs text-red-300">This action cannot be undone.</p>
               </div>
             </div>
 
-            <p className="text-xs text-slate-300">
-              This permanently erases all archived session audit records from PostgreSQL. Type{' '}
+            <p className="text-xs text-[#F2EFE5]">
+              This permanently erases all archived session audit records from the database. Type{' '}
               <strong className="font-mono text-red-300">DELETE</strong> below to confirm.
             </p>
 
@@ -1087,14 +1078,14 @@ export function AdminPanel() {
               value={deleteAuditInput}
               onChange={(e) => setDeleteAuditInput(e.target.value)}
               placeholder='Type "DELETE" to confirm'
-              className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm font-mono text-white"
+              className="w-full rounded-xl border border-[#325A48] bg-[#142D24] px-3 py-2 text-sm font-mono text-[#F2EFE5]"
             />
 
             <div className="flex justify-end gap-2 pt-1">
               <button
                 type="button"
                 onClick={() => setShowDeleteAuditModal(false)}
-                className="rounded-xl bg-slate-800 hover:bg-slate-700 px-4 py-2 text-xs font-semibold text-slate-200"
+                className="rounded-xl bg-[#142D24] hover:bg-[#1B372B] px-4 py-2 text-xs font-semibold text-[#F2EFE5]"
               >
                 Cancel
               </button>
