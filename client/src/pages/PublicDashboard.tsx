@@ -15,8 +15,8 @@ import {
 } from 'lucide-react';
 import { useAuction } from '../context/AuctionContext';
 import { ActivityFeed } from '../components/ActivityFeed';
-import { AudienceComments } from '../components/AudienceComments';
 import { AuctionCircleArena } from '../components/AuctionCircleArena';
+import { FloatingLiveChat } from '../components/FloatingLiveChat';
 import { formatRoleLabel, getRoleBadgeClasses } from '../components/PlayerAvatar';
 import { QrJoinCard } from '../components/QrJoinCard';
 import { SoldUnsoldOverlay } from '../components/SoldUnsoldOverlay';
@@ -273,13 +273,13 @@ export function PublicDashboard() {
         </div>
       )}
 
-      {/* BOTTOM SECTION: Activity Feed | Player Pool | Side Audience Comments */}
+      {/* BOTTOM SECTION: Activity Feed + Player Pool */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div className="lg:col-span-3 order-2 lg:order-1">
+        <div className="lg:col-span-4">
           <ActivityFeed items={recentActivity} />
         </div>
 
-        <section className="lg:col-span-5 order-3 lg:order-2 rounded-2xl border border-[#325A48] bg-[#244536] p-4 sm:p-5 shadow-lg">
+        <section className="lg:col-span-8 rounded-2xl border border-[#325A48] bg-[#244536] p-4 sm:p-5 shadow-lg">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h2 className="flex items-center gap-2 font-display text-lg sm:text-xl font-bold text-[#F2EFE5] uppercase tracking-wide">
               <Users className="w-5 h-5 text-[#C8A96B]" />
@@ -362,11 +362,10 @@ export function PublicDashboard() {
             ))}
           </div>
         </section>
-
-        <div className="lg:col-span-4 order-1 lg:order-3">
-          <AudienceComments comments={comments} teams={teams} />
-        </div>
       </div>
+
+      {/* Floating Translucent Draggable Audience Comments */}
+      <FloatingLiveChat />
 
       {/* QR Scanner Modal on Public Arena */}
       {showQrModal && (

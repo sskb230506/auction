@@ -23,8 +23,8 @@ import { useAuth } from '../context/AuthContext';
 import { useAuction } from '../context/AuctionContext';
 import { apiRequest } from '../lib/api';
 import { ActivityFeed } from '../components/ActivityFeed';
-import { AudienceComments } from '../components/AudienceComments';
 import { CountdownTimer } from '../components/CountdownTimer';
+import { FloatingLiveChat } from '../components/FloatingLiveChat';
 import { formatRoleLabel, getRoleBadgeClasses, PlayerAvatar } from '../components/PlayerAvatar';
 import { PlayerStageCard } from '../components/PlayerStageCard';
 import { SoldUnsoldOverlay } from '../components/SoldUnsoldOverlay';
@@ -98,7 +98,7 @@ export function CaptainView() {
     );
   }
 
-  const { state, config, teams, currentBids, recentActivity, comments } = snapshot;
+  const { state, config, teams, currentBids, recentActivity } = snapshot;
   const myTeam = teams.find((t) => t.id === user.teamId);
   const opponentTeam = teams.find((t) => t.id !== user.teamId);
 
@@ -164,6 +164,7 @@ export function CaptainView() {
   return (
     <div className="mx-auto max-w-[1600px] px-3 sm:px-4 py-4 sm:py-6">
       <SoldUnsoldOverlay announcement={announcement} onDismiss={dismissAnnouncement} />
+      <FloatingLiveChat defaultOpen={false} />
 
       {/* =================================================================== */}
       {/* MOBILE-FIRST CAPTAIN EXPERIENCE (320px–1023px)                      */}
@@ -368,7 +369,6 @@ export function CaptainView() {
             )}
 
             <ActivityFeed items={recentActivity} />
-            <AudienceComments comments={comments} teams={teams} />
           </div>
         )}
 
@@ -778,7 +778,6 @@ export function CaptainView() {
                   )}
 
                   <ActivityFeed items={recentActivity} />
-                  <AudienceComments comments={comments} teams={teams} />
                 </div>
               </div>
 
