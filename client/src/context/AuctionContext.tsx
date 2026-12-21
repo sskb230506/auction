@@ -40,6 +40,9 @@ export function AuctionProvider({ children }: { children: React.ReactNode }) {
   const [tvMode, setTvMode] = useState(false);
 
   const enterTvMode = useCallback(async () => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      return;
+    }
     setTvMode(true);
     try {
       if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
@@ -72,11 +75,18 @@ export function AuctionProvider({ children }: { children: React.ReactNode }) {
         setTvMode(false);
       }
     };
+    const onResize = () => {
+      if (window.innerWidth < 768) {
+        setTvMode(false);
+      }
+    };
     document.addEventListener('fullscreenchange', onFsChange);
     window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', onResize);
     return () => {
       document.removeEventListener('fullscreenchange', onFsChange);
       window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', onResize);
     };
   }, []);
 

@@ -362,7 +362,7 @@ export function PublicDashboard() {
           <button
             type="button"
             onClick={() => void enterTvMode()}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#C8A96B] hover:bg-[#D8BC82] px-3.5 py-2 text-xs font-bold text-[#142D24] min-h-[40px] shadow-md"
+            className="hidden md:inline-flex items-center gap-1.5 rounded-xl bg-[#C8A96B] hover:bg-[#D8BC82] px-3.5 py-2 text-xs font-bold text-[#142D24] min-h-[40px] shadow-md"
           >
             <Maximize2 className="w-4 h-4" />
             TV Mode
