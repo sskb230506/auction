@@ -1,0 +1,162 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  CAPTAIN
+}
+
+enum PlayerRole {
+  BATSMAN
+  BOWLER
+  ALL_ROUNDER
+  WICKETKEEPER
+}
+
+enum PlayerStatus {
+  AVAILABLE
+  ON_AUCTION
+  SOLD
+  UNSOLD
+}
+
+enum AuctionStatus {
+  NOT_STARTED
+  RUNNING
+  PAUSED
+  COMPLETED
+}
+
+enum BiddingPhase {
+  IDLE
+  LIVE
+  PAUSED
+  SOLD_REVEAL
+  UNSOLD_REVEAL
+}
+
+enum AuctionResult {
+  SOLD
+  UNSOLD
+}
+
+model User {
+  id           String   @id @default(cuid()) @map("_id")
+  username     String   @unique
+  passwordHash String
+  displayName  String
+  role         UserRole
+  teamId       String?
+  team         Team?    @relation(fields: [teamId], references: [id], onDelete: SetNull)
+  createdAt    DateTime @default(now())
+}
+
+model Team {
+  id              String           @id @default(cuid()) @map("_id")
+  name            String           @unique
+  shortName       String
+  captainName     String
+  primaryColor    String           @default("#3B82F6")
+  secondaryColor  String           @default("#1E40AF")
+  initialPurse    Int              @default(1000)
+  remainingPurse  Int              @default(1000)
+  captains        User[]
+  players         Player[]         @relation("TeamPlayers")
+  bids            Bid[]
+  wonHistory      AuctionHistory[]
+  leadingAuctions AuctionState[]   @relation("LeadingTeam")
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+}
+
+model Player {
+  id               String           @id @default(cuid()) @map("_id")
+  playerCode       String           @unique
+  fullName         String
+  photoUrl         String?
+  role             PlayerRole
+  battingStyle     String?
+  bowlingStyle     String?
+  basePrice        Int
+  soldPrice        Int?
+  status           PlayerStatus     @default(AVAILABLE)
+  teamId           String?
+  team             Team?            @relation("TeamPlayers", fields: [teamId], references: [id], onDelete: SetNull)
+  bids             Bid[]
+  auctionHistory   AuctionHistory[]
+  currentInAuction AuctionState[]   @relation("CurrentPlayer")
+  sortOrder        Int              @default(0)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@index([status, sortOrder])
+}
+
+model AuctionConfig {
+  id               String   @id @default("singleton") @map("_id")
+  defaultPurse     Int      @default(1000)
+  maxSquadSize     Int      @default(12)
+  bidIncrement     Int      @default(10)
+  countdownSeconds Int      @default(10)
+  updatedAt        DateTime @updatedAt
+}
+
+model AuctionState {
+  id                  String        @id @default("singleton") @map("_id")
+  status              AuctionStatus @default(NOT_STARTED)
+  biddingPhase        BiddingPhase  @default(IDLE)
+  currentPlayerId     String?
+  currentPlayer       Player?       @relation("CurrentPlayer", fields: [currentPlayerId], references: [id], onDelete: SetNull)
+  currentBid          Int           @default(0)
+  highestBidderTeamId String?
+  highestBidderTeam   Team?         @relation("LeadingTeam", fields: [highestBidderTeamId], references: [id], onDelete: SetNull)
+  timerEndsAt         DateTime?
+  timerRemainingMs    Int           @default(0)
+  sequenceCounter     Int           @default(0)
+  updatedAt           DateTime      @updatedAt
+}
+
+model Bid {
+  id        String   @id @default(cuid()) @map("_id")
+  playerId  String
+  player    Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  teamId    String
+  team      Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  amount    Int
+  createdAt DateTime @default(now())
+
+  @@index([playerId, createdAt])
+}
+
+model AuctionHistory {
+  id             String        @id @default(cuid()) @map("_id")
+  sequenceNumber Int           @unique
+  playerId       String        @unique
+  player         Player        @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  winningTeamId  String?
+  winningTeam    Team?         @relation(fields: [winningTeamId], references: [id], onDelete: SetNull)
+  finalPrice     Int
+  basePrice      Int
+  result         AuctionResult
+  soldAt         DateTime      @default(now())
+}
+
+model AuctionSessionAudit {
+  id                   String   @id @default(cuid()) @map("_id")
+  sessionNumber        Int      @unique
+  resetBy              String
+  totalSold            Int
+  totalUnsold          Int
+  totalSpent           Int
+  mostExpensiveSummary String?
+  summaryJson          Json
+  createdAt            DateTime @default(now())
+
+  @@index([createdAt])
+}

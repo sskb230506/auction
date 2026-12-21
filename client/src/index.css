@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #070b14;
+    color: #f1f5f9;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+.arena-grid-bg {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.12), transparent 55%),
+    radial-gradient(circle at 15% 25%, rgba(59, 130, 246, 0.09), transparent 45%),
+    radial-gradient(circle at 85% 25%, rgba(16, 185, 129, 0.07), transparent 45%),
+    linear-gradient(to bottom, #070b14, #0a1020);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b1120;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #253358;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #36497a;
+}
